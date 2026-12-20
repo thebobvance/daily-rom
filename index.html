@@ -214,18 +214,13 @@ button.h{background:var(--panel);border:1px solid var(--line)}
 
 
 /* ---------- Tendro brand ---------- */
-.brandlock{display:flex;align-items:center;gap:16px;min-width:0}
-.spine-mark{display:block;width:auto;height:96px;flex:none;color:var(--text)}
+.brandlock{display:flex;align-items:center;gap:14px;min-width:0}
+.spine-mark{display:block;width:auto;height:88px;flex:none;color:var(--text);object-fit:contain}
 .wordmark{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);line-height:1;font-size:32px;white-space:nowrap}
 .ttl .wordmark{margin-bottom:6px}
-.hero-main{display:flex;align-items:flex-start;gap:28px;min-width:0}
-.hero-copy{min-width:0;flex:1}
-.hero-lockup{flex:none;display:flex;align-items:center;justify-content:center;padding-top:6px}
-.hero-lockup .spine-mark{height:310px}
-.portrait .brandlock .spine-mark{height:112px}
+.portrait .brandlock{gap:16px}
+.portrait .brandlock .spine-mark{height:96px}
 .portrait .wordmark{font-size:36px}
-.portrait .hero-main{gap:20px}
-.portrait .hero-lockup .spine-mark{height:240px}
 #player.kids .brandlock,#finish.kids .brandlock .spine-mark,#finish.kids .wordmark{display:none}
 #finish.kids .eye{display:block}
 /* =================== KIDS SKIN =================== */
@@ -362,7 +357,7 @@ button.h{background:var(--panel);border:1px solid var(--line)}
 <!-- HOME -->
 <section id="home" class="screen">
   <header class="top">
-    <div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="bold" src="img/brand/spine-bold-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1 id="hDate">Tonight</h1></div></div></div>
+    <div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1 id="hDate">Tonight</h1></div></div></div>
     <div class="righttop">
       <div class="streak"><svg width="30" height="38" viewBox="0 0 30 38"><path d="M15 2c2 7 11 11 11 21a11 11 0 0 1-22 0c0-6 4-9 5-14 2 3 3 5 3 8 3-4 4-9 3-15z" fill="#FFB02B"/></svg>
         <div><div class="n" id="hStreak">0</div><div class="t">night streak</div></div></div>
@@ -372,14 +367,9 @@ button.h{background:var(--panel);border:1px solid var(--line)}
   <div class="hmain">
     <div class="hero">
       <div class="dayb"><button data-f class="dnav" id="bDayPrev" aria-label="Previous day"><span class="ar">‹</span><span class="g rb">LB</span></button><div class="dlab"><span class="kick" id="hKick">Tonight</span><span class="dtag now" id="hDayTag">Tonight</span></div><button data-f class="dnav" id="bDayNext" aria-label="Next day"><span class="g rb">RB</span><span class="ar">›</span></button><button data-f class="dtoday hide" id="bToday"><span class="g bb">B</span>Back to today</button></div>
-      <div class="hero-main">
-        <div class="hero-lockup"><img class="spine-mark" data-spine="auto" src="img/brand/spine-delicate-bone.svg" alt=""></div>
-        <div class="hero-copy">
-          <h2 id="hName">Hips Don't Lie</h2>
-          <div class="quote" id="hQuote"></div>
-          <div class="meta"><div class="dur" id="hDur"></div><div class="chips" id="hTags"></div></div>
-        </div>
-      </div>
+      <h2 id="hName">Hips Don't Lie</h2>
+      <div class="quote" id="hQuote"></div>
+      <div class="meta"><div class="dur" id="hDur"></div><div class="chips" id="hTags"></div></div>
       <div class="thumbs" id="hThumbs"></div>
     </div>
     <div class="side-col">
@@ -399,7 +389,7 @@ button.h{background:var(--panel);border:1px solid var(--line)}
 </section>
 <!-- BROWSE -->
 <section id="browse" class="screen">
-  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="bold" src="img/brand/spine-bold-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1>Pick a session</h1></div></div></div>
+  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1>Pick a session</h1></div></div></div>
     <div class="righttop"><div class="kick">14-day rotation · Week 1 on top, Week 2 below · Sundays are Warrior nights</div></div></header>
   <div class="bgrid" id="bGrid"></div>
   <footer class="bot"><div class="hints"><div class="h"><span class="g a">A</span>Choose</div><div class="h"><span class="g dp">✚</span>Move</div><button data-f class="h" id="bBack"><span class="g bb">B</span>Back</button></div><div></div></footer>
@@ -407,7 +397,7 @@ button.h{background:var(--panel);border:1px solid var(--line)}
 <!-- PLAYER -->
 <section id="player" class="screen">
   <header class="top">
-    <div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="bold" src="img/brand/spine-bold-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><span class="kidsbadge">KIDS</span><h1 id="pRoutine"></h1></div></div><div class="chips" id="pTags"></div><div class="kbrand"><span class="kpill">Stretch Time</span><h1 class="kname" id="kName"></h1></div></div>
+    <div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><span class="kidsbadge">KIDS</span><h1 id="pRoutine"></h1></div></div><div class="chips" id="pTags"></div><div class="kbrand"><span class="kpill">Stretch Time</span><h1 class="kname" id="kName"></h1></div></div>
     <div class="righttop"><div class="kstars" id="kStars"></div><div class="prog"><div class="lbl">Pose <b id="pIdx">1</b> of <span id="pCnt">4</span></div><div class="segs" id="pSegs"></div></div>
       <div class="streak"><svg width="30" height="38" viewBox="0 0 30 38"><path d="M15 2c2 7 11 11 11 21a11 11 0 0 1-22 0c0-6 4-9 5-14 2 3 3 5 3 8 3-4 4-9 3-15z" fill="#FFB02B"/></svg><div><div class="n" id="pStreak">0</div><div class="t">night streak</div></div></div></div>
   </header>
@@ -439,7 +429,7 @@ button.h{background:var(--panel);border:1px solid var(--line)}
 </section>
 <!-- FINISH -->
 <section id="finish" class="screen">
-  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="bold" src="img/brand/spine-bold-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><div class="eye">Tendro · Evening</div><h1 id="fRoutine"></h1></div></div></div>
+  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><div class="eye">Tendro · Evening</div><h1 id="fRoutine"></h1></div></div></div>
     <div class="righttop"><div class="kick" id="fDate"></div></div></header>
   <div class="fmain">
     <div class="done"><h2 id="fHead">Done<span>.</span></h2><div class="what" id="fWhat"></div>
@@ -452,7 +442,7 @@ button.h{background:var(--panel);border:1px solid var(--line)}
 </section>
 <!-- POSE SHEET (reference / QA) -->
 <section id="poses" class="screen">
-  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="bold" src="img/brand/spine-bold-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1>Every pose, right side shown</h1></div></div></div><div class="righttop"><div class="kick" id="sCount"></div></div></header>
+  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1>Every pose, right side shown</h1></div></div></div><div class="righttop"><div class="kick" id="sCount"></div></div></header>
   <div class="sheet" id="sGrid"></div>
 </section>
 <div id="toast"></div>
@@ -1051,13 +1041,7 @@ const QUOTES = [
   }
   function syncSpineMarks() {
     document.querySelectorAll('img.spine-mark').forEach(el => {
-      const force = el.getAttribute('data-spine');
-      let tier = (force === 'delicate' || force === 'bold') ? force : '';
-      if (!tier) {
-        const h = el.getBoundingClientRect().height;
-        tier = h >= 200 ? 'delicate' : 'bold';
-      }
-      const src = tier === 'delicate' ? 'img/brand/spine-delicate-bone.svg' : 'img/brand/spine-bold-bone.svg';
+      const src = 'img/brand/spine-delicate-bone.svg';
       if (el.getAttribute('src') !== src) el.setAttribute('src', src);
     });
   }
