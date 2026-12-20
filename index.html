@@ -1000,7 +1000,7 @@ const QUOTES = [
     const W = portrait ? 1080 : 1920, H = portrait ? 1920 : 1080, s = Math.min(w / W, h / H) * z;
     stage.style.transform = `translate(${(v.ox + (w - W * s) / 2).toFixed(1)}px,${(v.oy + (h - H * s) / 2).toFixed(1)}px) scale(${s.toFixed(5)})`;
     document.documentElement.scrollLeft = 0; document.documentElement.scrollTop = 0;
-    if (cur === 'player' && P.steps) drawFig(true);
+    if (cur === 'player' && P.steps) { const v = $('pFig') && $('pFig').querySelector('video'); if (!v) drawFig(true); }
   }
   window.addEventListener('resize', () => fit());
   window.addEventListener('orientationchange', () => setTimeout(fit, 200));
@@ -1212,7 +1212,7 @@ const QUOTES = [
   }
   function run() { stopTimer(); last = performance.now(); timer = setInterval(tick, 100); requestAnimationFrame(frame); }
   function stopTimer() { if (timer) clearInterval(timer); timer = null; }
-  function stopPlayer() { stopTimer(); P.steps = null; stopVoice(); const v = $('pFig').querySelector('video'); if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } }
+  function stopPlayer() { stopTimer(); P.steps = null; stopVoice(); const pf = $('pFig'); if (pf) { pf.dataset.k = ''; const v = pf.querySelector('video'); if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } pf.innerHTML = ''; } }
   function enterStep(noVoice) {
     const s = P.steps[P.i], info = POSE_INFO[s.p], prev = P.steps[P.i - 1];
     P.phase = 'prep'; P.left = PREP; P.spoke = {};
@@ -1283,27 +1283,49 @@ const QUOTES = [
     vidPreload.src = src; vidPreload.load();
   }
   function drawFig(force) {
-    const s = P.steps[P.i], el = $('pFig'), w = el.offsetWidth || 860, h = el.offsetHeight || 760, k = s.p + s.side + w + h + (P.kids ? 'k' : '');
-    if (!force && el.dataset.k === k) return; el.dataset.k = k;
+    const s = P.steps[P.i], el = $('pFig'), w = el.offsetWidth || 860, h = el.offsetHeight || 760;
     const vlst = (!P.kids && typeof POSE_VID !== 'undefined' && POSE_VID.adult) || [];
     if (!P.kids && vlst.indexOf(s.p) >= 0) {
+      const vk = 'vid|' + s.p + '|' + s.side;
       const mirror = s.side === 1;
       const poster = 'img/adult/' + s.p + '.webp';
       const src = 'video/adult/' + s.p + '.mp4';
-      const prevV = el.querySelector('video');
-      if (prevV) { try { prevV.pause(); } catch (e) {} }
-      el.innerHTML = '<div class="pimg a vid' + (mirror ? ' mir' : '') + '"><img src="' + poster + '" alt="" onerror="this.style.display=\'none\'"><video src="' + src + '" poster="' + poster + '" autoplay loop muted playsinline preload="auto"></video></div>';
-      const wrap = el.firstElementChild, v = wrap.querySelector('video');
-      v.muted = true; v.loop = true; v.playsInline = true;
-      const showVid = () => wrap.classList.add('playing');
-      v.addEventListener('playing', showVid, { once: true });
-      v.addEventListener('canplay', () => { showVid(); if (!P.paused) v.play().catch(() => {}); }, { once: true });
-      v.addEventListener('error', () => wrap.classList.add('voff'), { once: true });
+      let wrap = el.querySelector('.pimg.a.vid');
+      let v = wrap && wrap.querySelector('video');
+      if (!force && el.dataset.k === vk && v) return;
+      el.dataset.k = vk;
+      if (wrap && v && v.dataset.pose === s.p) {
+        wrap.classList.toggle('mir', mirror);
+        if (!P.paused && v.paused) v.play().catch(() => {});
+        preloadNextVideo();
+        return;
+      }
+      if (!wrap || !v) {
+        el.innerHTML = '<div class="pimg a vid' + (mirror ? ' mir' : '') + '"><img src="' + poster + '" alt="" onerror="this.style.display=\'none\'"><video autoplay loop muted playsinline webkit-playsinline preload="auto"></video></div>';
+        wrap = el.firstElementChild;
+        v = wrap.querySelector('video');
+        v.addEventListener('playing', () => wrap.classList.add('playing'));
+        v.addEventListener('canplay', () => { wrap.classList.add('playing'); if (!P.paused) v.play().catch(() => {}); });
+        v.addEventListener('error', () => wrap.classList.add('voff'));
+      } else {
+        wrap.classList.remove('playing', 'voff');
+        wrap.classList.toggle('mir', mirror);
+        const im = wrap.querySelector('img');
+        if (im) { im.style.display = ''; im.src = poster; }
+      }
+      v.dataset.pose = s.p;
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+      v.poster = poster;
+      v.src = src;
+      v.load();
       requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('in')));
       if (!P.paused) v.play().catch(() => {});
       preloadNextVideo();
       return;
     }
+    const k = s.p + s.side + w + h + (P.kids ? 'k' : '');
+    if (!force && el.dataset.k === k) return; el.dataset.k = k;
     el.innerHTML = fig(s.p, s.side === 1, w, h, true, P.kids);
   }
   function drawTime() {
