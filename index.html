@@ -135,13 +135,14 @@ body.pad-on .h{padding:8px 16px 8px 8px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .arc{transition:stroke-dasharray .25s linear}
 .prep .ring .arc{stroke:var(--acc2)}
-.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.tm{font-weight:700;font-size:100px;line-height:.9;font-variant-numeric:tabular-nums}
-.ring .of{font-size:24px;color:var(--muted);font-weight:600;letter-spacing:1px;margin-top:6px}
-.breath{flex:1;min-width:0;height:300px;border-radius:24px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18%;box-sizing:border-box}
+.tm{font-weight:700;font-size:100px;line-height:.9;font-variant-numeric:tabular-nums;max-width:100%;text-align:center}
+.tm.clock{font-size:74px;letter-spacing:-1.5px}
+.ring .of{font-size:24px;color:var(--muted);font-weight:600;letter-spacing:1px;margin-top:6px;max-width:100%;text-align:center;white-space:nowrap}
+.breath{flex:1;min-width:0;height:300px;border-radius:24px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 18px 16px;overflow:hidden}
 .orb{position:relative;width:150px;height:150px;flex:none;display:flex;align-items:center;justify-content:center}
 .orb .gd{position:absolute;inset:0;border-radius:50%;border:3px dashed #343A42}
-.orb .b{width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,176,43,.55),rgba(255,176,43,.16) 70%);border:3px solid var(--acc2);box-shadow:0 0 50px rgba(255,176,43,.25);transform:scale(.45)}
+.orb .b{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,176,43,.55),rgba(255,176,43,.16) 70%);border:3px solid var(--acc2);box-shadow:0 0 16px rgba(255,176,43,.32);transform:scale(.45)}
 .bt{text-align:center}.bt .now{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:46px;line-height:1;margin-top:2px;white-space:nowrap}
 .bt .now span{color:var(--acc2)}
 .pat{display:flex;gap:8px;margin-top:12px;justify-content:center}
@@ -201,7 +202,16 @@ body.pad-on .h{padding:8px 16px 8px 8px}
 .portrait .name{font-size:92px}.portrait .name.long{font-size:76px}.portrait .name.xlong{font-size:64px}
 .portrait .meters{margin-top:16px;gap:18px}
 .portrait .ring{width:240px;height:240px}
-.portrait .breath{height:240px}
+.portrait .ring .c{padding:0 16%}
+.portrait .tm{font-size:78px}
+.portrait .tm.clock{font-size:52px;letter-spacing:-1px}
+.portrait .ring .of{font-size:18px;letter-spacing:.4px;margin-top:4px}
+.portrait .breath{height:240px;padding:22px 14px 12px;gap:8px}
+.portrait .breath .orb{width:112px;height:112px}
+.portrait .breath .orb .b{width:70px;height:70px;border-width:3px;box-shadow:0 0 10px rgba(255,176,43,.32)}
+.portrait .bt .now{font-size:32px}
+.portrait .pat{margin-top:8px;gap:6px}
+.portrait .pat div{font-size:16px;padding:4px 10px;border-radius:8px}
 .portrait .cues{margin-top:16px;gap:10px}
 .portrait .cue{font-size:26px;gap:14px}
 .portrait #player .bot{position:relative;z-index:2;background:var(--bg);flex-wrap:wrap}
@@ -1384,13 +1394,15 @@ const QUOTES = [
   }
   function drawTime() {
     const s = P.steps[P.i], tot = P.phase === 'prep' ? PREP : s.hold, f = Math.max(0, Math.min(1, P.left / tot));
-    $('pTime').textContent = P.phase === 'prep' || P.kids ? Math.max(0, Math.ceil(P.left)) : fmt(P.left);
+    const clock = !(P.phase === 'prep' || P.kids);
+    $('pTime').textContent = clock ? fmt(P.left) : Math.max(0, Math.ceil(P.left));
+    $('pTime').classList.toggle('clock', clock);
     $('pArc').setAttribute('stroke-dasharray', `${(917.3 * f).toFixed(1)} 917.3`);
   }
   function drawPaused() { $('player').classList.toggle('paused', P.paused); $('cPauseT').textContent = P.paused ? 'Resume' : 'Pause'; $('cMuteT').textContent = st.voice ? 'Mute' : 'Unmute'; const v = $('pFig') && $('pFig').querySelector('video'); if (v) { if (P.paused) v.pause(); else v.play().catch(() => {}); } }
   function breathAt(t) { // t seconds into cycle -> [scale, phase]
     t = ((t % CYCLE) + CYCLE) % CYCLE; const e = x => 0.5 - 0.5 * Math.cos(Math.PI * x);
-    if (t < 8) return [0.45 + 0.88 * e(t / 8), 0, 8 - t]; if (t < 12) return [1.33, 1, 12 - t]; return [1.33 - 0.88 * e((t - 12) / 10), 2, CYCLE - t];
+    if (t < 8) return [0.45 + 0.70 * e(t / 8), 0, 8 - t]; if (t < 12) return [1.15, 1, 12 - t]; return [1.15 - 0.70 * e((t - 12) / 10), 2, CYCLE - t];
   }
   const BL = { a: ['Breathe in', 'Hold', 'Breathe out'], k: ['Smell the flower', 'Hold it', 'Blow the candle'] };
   let lastB = '';
