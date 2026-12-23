@@ -37,7 +37,8 @@ body{font-family:'Space Grotesk','Segoe UI',system-ui,-apple-system,Roboto,Arial
 .screen.on{display:flex}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 [data-f]{outline:none;transition:transform .12s,box-shadow .12s}
-[data-f]:focus{box-shadow:0 0 0 6px var(--bg),0 0 0 12px #F4F5F7,0 0 40px rgba(244,245,247,.25);transform:scale(1.03);z-index:2}
+[data-f]:focus{outline:none}
+body.nav-focus [data-f]:focus{box-shadow:0 0 0 6px var(--bg),0 0 0 12px #F4F5F7,0 0 40px rgba(244,245,247,.25);transform:scale(1.03);z-index:2}
 /* top bar */
 .top{display:flex;align-items:center;justify-content:space-between;padding-bottom:26px;border-bottom:2px solid var(--line);gap:30px}
 .eye{font-weight:700;font-size:26px;letter-spacing:5px;text-transform:uppercase;color:var(--text)}
@@ -58,9 +59,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* footer */
 .bot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:22px;border-top:2px solid var(--line);gap:30px}
 .hints{display:flex;gap:16px;flex-wrap:wrap}
-.h{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:600;color:#D5D9DE;padding:8px 16px 8px 8px;border-radius:999px}
+.h{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:600;color:#D5D9DE;padding:8px 18px;border-radius:999px}
 button.h{background:var(--panel);border:1px solid var(--line)}
-.g{display:inline-flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#0B0C0E;flex:none}
+.hints > .h:not(button){display:none}
+.g{display:none;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#0B0C0E;flex:none}
+body.pad-on .hints > .h:not(button){display:flex}
+body.pad-on .g{display:inline-flex}
+body.pad-on .h{padding:8px 16px 8px 8px}
+#home .bot .next{margin-left:auto}
 .g.a{width:46px;height:46px;border-radius:50%;background:#5DC21E;font-size:28px}
 .g.bb{width:46px;height:46px;border-radius:50%;background:#E8413A;font-size:28px}
 .g.x{width:46px;height:46px;border-radius:50%;background:#2F7BE8;font-size:28px}
@@ -203,7 +209,8 @@ button.h{background:var(--panel);border:1px solid var(--line)}
 .portrait .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))}
 .portrait .fmain{grid-template-columns:1fr;align-content:center}
 .portrait .sheet{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr)}
-.portrait .bot{flex-wrap:wrap}.portrait .h{font-size:22px;padding:6px 12px 6px 6px}.portrait .hints{gap:8px}
+.portrait .bot{flex-wrap:wrap}.portrait .h{font-size:22px;padding:6px 14px}.portrait .hints{gap:8px}
+.portrait body.pad-on .h,body.pad-on .portrait .h{padding:6px 12px 6px 6px}
 .portrait .ttl h1{white-space:normal}
 .portrait #home .bot{display:none}.portrait #home .thumb svg{height:210px}
 
@@ -229,7 +236,7 @@ button.h{background:var(--panel);border:1px solid var(--line)}
 .kidsui .kdeco{display:block;position:absolute;inset:0;pointer-events:none}
 .kidsui .kdeco i{position:absolute;border-radius:50%;opacity:.85}
 .kidsui .screen{font-family:var(--kf)}
-.kidsui [data-f]:focus{box-shadow:0 0 0 6px var(--kink),0 0 0 14px var(--ky);transform:scale(1.04)}
+body.nav-focus .kidsui [data-f]:focus{box-shadow:0 0 0 6px var(--kink),0 0 0 14px var(--ky);transform:scale(1.04)}
 /* header */
 #player.kids .ttl,#player.kids .chips,#player.kids .prog,#player.kids .streak{display:none}
 #player.kids .top{border-bottom:0;padding-bottom:10px}
@@ -261,7 +268,8 @@ button.h{background:var(--panel);border:1px solid var(--line)}
 /* footer: only the three big controls */
 #player.kids .bot{border-top:0;padding-top:14px}
 #player.kids #cPrev,#player.kids #cMute,#player.kids .next{display:none}
-.kidsui button.h{background:#33388F;border:0;color:#fff;font-family:var(--kf);font-weight:600;font-size:32px;padding:8px 26px 8px 8px}
+.kidsui button.h{background:#33388F;border:0;color:#fff;font-family:var(--kf);font-weight:600;font-size:32px;padding:8px 26px}
+body.pad-on .kidsui button.h{padding:8px 26px 8px 8px}
 .kidsui .g{font-family:var(--kf)}
 /* finish */
 #finish.kids .top{border-bottom:0}
@@ -306,13 +314,15 @@ button.h{background:var(--panel);border:1px solid var(--line)}
 
 /* day picker */
 .dayb{display:flex;align-items:center;gap:14px;height:64px;min-width:0}
-.dnav{height:60px;padding:0 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:#E5E8EB;display:flex;align-items:center;gap:10px;flex:none}
+.dnav{height:60px;padding:0 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:#E5E8EB;display:flex;align-items:center;justify-content:center;gap:10px;flex:none}
+body.pad-on .dnav{padding:0 14px}
 .dnav .ar{font:800 44px/1 'Space Grotesk',sans-serif;margin-top:-6px}
 .dlab{display:flex;align-items:center;gap:14px;min-width:0;padding:0 4px}
 .dlab .kick{white-space:nowrap;color:#E5E8EB;letter-spacing:4px}
 .dtag{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:3px;text-transform:uppercase;padding:5px 14px;border-radius:999px;border:2px solid #6A7078;color:#D5D9DE;white-space:nowrap;flex:none}
 .dtag.now{background:var(--sel);border-color:var(--sel-line);color:var(--text)}
-.dtoday{height:60px;padding:0 20px 0 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:#E5E8EB;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;display:flex;align-items:center;gap:12px;flex:none;white-space:nowrap}
+.dtoday{height:60px;padding:0 20px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:#E5E8EB;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;display:flex;align-items:center;gap:12px;flex:none;white-space:nowrap}
+body.pad-on .dtoday{padding:0 20px 0 8px}
 .dtoday.hide{display:none}
 .day.sel{border-color:#F4F5F7;border-width:2px}.day.sel .w{color:#F4F5F7}
 .card{padding:18px 18px}
@@ -1506,19 +1516,34 @@ const QUOTES = [
     const a = KEYMAP[e.key] || CODEMAP[e.keyCode]; if (a !== 'X' || !xKey) return;
     const X = xKey; xKey = null; clearTimeout(X.t); if (!X.fired) act('X');
   });
-  // Gamepad API
+  // Gamepad API + controller hint visibility
   try { if ('gamepadInputEmulation' in navigator) navigator.gamepadInputEmulation = 'gamepad'; } catch (e) { }
   const prevBtn = {}, rep = {}, xPad = {};
   const BTN = { 0: 'A', 1: 'B', 2: 'X', 3: 'Y', 4: 'LB', 5: 'RB', 8: 'VIEW', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
+  const XBOX_UA = /Xbox/i.test(navigator.userAgent || '');
+  let padHintOn = XBOX_UA;
+  function livePads() {
+    try { return navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; } catch (e) { return []; }
+  }
+  function setPadHints(on) {
+    padHintOn = !!(on || XBOX_UA);
+    document.body.classList.toggle('pad-on', padHintOn);
+  }
+  function setNavFocus(on) { document.body.classList.toggle('nav-focus', !!on); }
+  document.addEventListener('pointerdown', () => setNavFocus(false), true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || /^Arrow/.test(e.key) || /^Gamepad/.test(e.key || '')) setNavFocus(true);
+  }, true);
   function poll() {
-    let pads = []; try { pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; } catch (e) { }
+    const pads = livePads();
+    if (pads.length) setPadHints(true);
     const now = performance.now();
     for (const gp of pads) {
       const down = {};
       for (const i in BTN) { const b = gp.buttons[i]; if (b && (b.pressed || b.value > 0.5)) down[BTN[i]] = 1; }
       const ax = gp.axes || [];
       if (ax[1] < -0.6) down.up = 1; if (ax[1] > 0.6) down.down = 1; if (ax[0] < -0.6) down.left = 1; if (ax[0] > 0.6) down.right = 1;
-      if (Object.keys(down).length) padActive = now;
+      if (Object.keys(down).length) { padActive = now; setNavFocus(true); setPadHints(true); }
       for (const k of ['A', 'B', 'X', 'Y', 'LB', 'RB', 'VIEW', 'up', 'down', 'left', 'right']) {
         const id = gp.index + k;
         if (k === 'X') {
@@ -1534,7 +1559,9 @@ const QUOTES = [
     }
     requestAnimationFrame(poll);
   }
-  window.addEventListener('gamepadconnected', () => { padActive = performance.now(); });
+  window.addEventListener('gamepadconnected', () => { padActive = performance.now(); setPadHints(true); });
+  window.addEventListener('gamepaddisconnected', () => { setPadHints(livePads().length > 0); });
+  setPadHints(XBOX_UA || livePads().length > 0);
   requestAnimationFrame(poll);
   // first touch/click unlocks audio
   ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { once: true, passive: true }));
