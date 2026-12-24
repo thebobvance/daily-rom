@@ -348,9 +348,15 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 .pimg.a>img{object-fit:cover}
 .thumb .svg .pimg.a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(30,35,42,0) 0%,var(--tile) 100%);pointer-events:none}
 .sheet .c .pimg.a::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--tile) 0%,rgba(30,35,42,0) 16%,rgba(30,35,42,0) 80%,var(--tile) 100%);pointer-events:none}
-@keyframes romDrift{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.06) translate(-1.2%,-.8%)}}
-#player .art .pimg.a:not(.vid){animation:romDrift 18s ease-in-out infinite alternate;transform-origin:50% 58%;will-change:transform}
-#player.paused .art .pimg.a:not(.vid){animation-play-state:paused}
+@keyframes romDrift{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.03) translate(-0.6%,-0.4%)}}
+/* Adult stills: mirror on the wrapper so romDrift can own the inner img transform */
+#player:not(.kids) .art .pimg.a.mir{transform:scaleX(-1)}
+#player:not(.kids) .art .pimg.a.mir>img{transform:none}
+#player:not(.kids) .art .pimg.a>img{animation:romDrift 20s ease-in-out infinite alternate;transform-origin:50% 58%;will-change:transform}
+#player.paused:not(.kids) .art .pimg.a>img{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+#player:not(.kids) .art .pimg.a>img{animation:none;will-change:auto}
+}
 /* Adult looping 3D pose videos (Xbox Edge-safe: opacity + transform only) */
 .pimg.vid{opacity:0;transition:opacity .55s ease;background:#0B0C0E}
 .pimg.vid.in{opacity:1}
@@ -1322,62 +1328,8 @@ const QUOTES = [
     $('pOf').textContent = P.kids ? (prep ? (s.side === 1 ? 'other side!' : 'get ready') : 'seconds') : prep ? 'get set' : `left of ${fmt(s.hold)}`;
     drawFig(); drawTime(); drawPaused();
   }
-  let vidPreload = null, vidPreloadSrc = '';
-  function preloadNextVideo() {
-    if (P.kids || !P.steps) return;
-    const vlst = (typeof POSE_VID !== 'undefined' && POSE_VID.adult) || [];
-    const curP = P.steps[P.i] && P.steps[P.i].p;
-    let nxP = null;
-    for (let j = P.i + 1; j < P.steps.length; j++) { if (P.steps[j].p !== curP && vlst.indexOf(P.steps[j].p) >= 0) { nxP = P.steps[j].p; break; } }
-    if (!nxP) return;
-    const src = 'video/adult/' + nxP + '.mp4';
-    if (vidPreloadSrc === src) return;
-    vidPreloadSrc = src;
-    if (!vidPreload) { vidPreload = document.createElement('video'); vidPreload.muted = true; vidPreload.preload = 'auto'; vidPreload.playsInline = true; }
-    vidPreload.src = src; vidPreload.load();
-  }
   function drawFig(force) {
     const s = P.steps[P.i], el = $('pFig'), w = el.offsetWidth || 860, h = el.offsetHeight || 760;
-    const vlst = (!P.kids && typeof POSE_VID !== 'undefined' && POSE_VID.adult) || [];
-    if (!P.kids && vlst.indexOf(s.p) >= 0) {
-      const vk = 'vid|' + s.p + '|' + s.side;
-      const mirror = s.side === 1;
-      const poster = 'img/adult/' + s.p + '.webp';
-      const src = 'video/adult/' + s.p + '.mp4';
-      let wrap = el.querySelector('.pimg.a.vid');
-      let v = wrap && wrap.querySelector('video');
-      if (!force && el.dataset.k === vk && v) return;
-      el.dataset.k = vk;
-      if (wrap && v && v.dataset.pose === s.p) {
-        wrap.classList.toggle('mir', mirror);
-        if (!P.paused && v.paused) v.play().catch(() => {});
-        preloadNextVideo();
-        return;
-      }
-      if (!wrap || !v) {
-        el.innerHTML = '<div class="pimg a vid' + (mirror ? ' mir' : '') + '"><img src="' + poster + '" alt="" onerror="this.style.display=\'none\'"><video autoplay loop muted playsinline webkit-playsinline preload="auto"></video></div>';
-        wrap = el.firstElementChild;
-        v = wrap.querySelector('video');
-        v.addEventListener('playing', () => wrap.classList.add('playing'));
-        v.addEventListener('canplay', () => { wrap.classList.add('playing'); if (!P.paused) v.play().catch(() => {}); });
-        v.addEventListener('error', () => wrap.classList.add('voff'));
-      } else {
-        wrap.classList.remove('playing', 'voff');
-        wrap.classList.toggle('mir', mirror);
-        const im = wrap.querySelector('img');
-        if (im) { im.style.display = ''; im.src = poster; }
-      }
-      v.dataset.pose = s.p;
-      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
-      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-      v.poster = poster;
-      v.src = src;
-      v.load();
-      requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('in')));
-      if (!P.paused) v.play().catch(() => {});
-      preloadNextVideo();
-      return;
-    }
     const k = s.p + s.side + w + h + (P.kids ? 'k' : '');
     if (!force && el.dataset.k === k) return; el.dataset.k = k;
     el.innerHTML = fig(s.p, s.side === 1, w, h, true, P.kids);
