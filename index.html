@@ -159,6 +159,11 @@ body.has-gamepad .g{display:inline-flex}
 .next .k{font-family:'Manrope',sans-serif;font-weight:700;font-size:24px;letter-spacing:4px;text-transform:uppercase;color:var(--muted)}
 .next .v{font-family:'Manrope',sans-serif;font-weight:700;font-size:40px}
 .next .v span{color:var(--text);font-weight:700}
+/* Adult player UP NEXT: pose name matches the Syne title; duration stays Manrope tabular. */
+#player:not(.kids) .next{min-width:0}
+#player:not(.kids) .next .v{display:inline-flex;align-items:baseline;gap:.42em;min-width:0;max-width:100%;font-size:32px;line-height:1.2}
+#player:not(.kids) .next .nn{font-family:'Syne',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.2;white-space:nowrap;color:var(--text)}
+#player:not(.kids) .next .nd{font-family:'Manrope',sans-serif;font-weight:600;font-size:.82em;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--muted);white-space:nowrap}
 .paused-tag{position:absolute;right:30px;top:24px;font-family:'Manrope',sans-serif;font-weight:700;font-size:30px;letter-spacing:5px;color:#0B0C0E;background:#F4F5F7;padding:6px 20px;border-radius:10px;display:none;z-index:1}
 .paused .paused-tag{display:block}
 .paused .orb .b,.paused .ring .arc{opacity:.5}
@@ -467,6 +472,9 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage:not(.phone):not(.portrait) #player:not(.kids) .stagecard{width:100%;margin-top:18px;flex:none}
 #stage:not(.phone):not(.portrait) #player:not(.kids) .cues{flex:0 0 auto;min-height:0;overflow:hidden;margin-top:16px}
 #stage:not(.phone):not(.portrait) #player:not(.kids) .bot{flex:none;flex-shrink:0;margin-top:0;padding-top:18px;position:relative;z-index:3;background:var(--bg);min-height:72px}
+#stage:not(.phone):not(.portrait) #player:not(.kids) .next{flex:none;max-width:46%}
+#stage:not(.phone):not(.portrait) #player:not(.kids) .next .v{font-size:30px}
+#stage:not(.phone):not(.portrait) #player:not(.kids) .next .nn{font-size:30px}
 
 /* Native adult phone player: 1 CSS px = 1 screen px so portrait/landscape match the Breathing Stage mockup.
    Desktop, TV, and Kids stay on the scaled 1920×1080 / 1080×1920 stage. */
@@ -517,10 +525,11 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone #player:not(.kids) .hints{display:flex;flex-wrap:nowrap;gap:6px;width:100%}
 #stage.phone #player:not(.kids) button.h{flex:1;justify-content:center;border-radius:999px;padding:9px 4px;font-size:12px;font-weight:600;background:#14171C;border:1px solid rgba(255,255,255,.08);color:#C3C9D3}
 #stage.phone #player:not(.kids) #cPause,#stage.phone #player:not(.kids) #cPause:focus{background:#F4F5F7 !important;color:#0B0C0E !important;border-color:#F4F5F7 !important;font-weight:700}
-#stage.phone #player:not(.kids) .next{display:flex;align-items:center;gap:10px;white-space:nowrap;min-width:0}
-#stage.phone #player:not(.kids) .next .k{font-size:9.5px;letter-spacing:.2em}
-#stage.phone #player:not(.kids) .next .v{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
-#stage.phone #player:not(.kids) .next .v span{color:#8E97A6;font-weight:500}
+#stage.phone #player:not(.kids) .next{display:flex;align-items:center;gap:10px;white-space:nowrap;min-width:0;max-width:100%}
+#stage.phone #player:not(.kids) .next .k{font-size:9.5px;letter-spacing:.2em;flex:none}
+#stage.phone #player:not(.kids) .next .v{font-size:13px;font-weight:700;overflow:visible;min-width:0}
+#stage.phone #player:not(.kids) .next .nn{font-size:13px;letter-spacing:.06em}
+#stage.phone #player:not(.kids) .next .nd,#stage.phone #player:not(.kids) .next .v span.nd{color:#8E97A6;font-weight:500;font-size:12px}
 #stage.phone #modal .box{width:min(340px,92vw);padding:24px 20px;border-radius:20px}
 #stage.phone #modal h3{font-size:28px}
 #stage.phone #modal p{font-size:14px;margin-top:8px}
@@ -595,7 +604,7 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone #player:not(.kids) .bot{flex-direction:row;align-items:center;gap:12px;padding-top:8px}
 #stage.phone #player:not(.kids) .hints{width:auto;flex:none}
 #stage.phone #player:not(.kids) button.h{flex:none;padding:7px 12px;font-size:12px}
-#stage.phone #player:not(.kids) .next{margin-left:auto}
+#stage.phone #player:not(.kids) .next{margin-left:auto;max-width:min(58%,420px)}
 }
 @media (max-height:380px) and (orientation:landscape){
 #stage.phone #player:not(.kids) .cues{gap:4px}
@@ -634,7 +643,8 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone #player:not(.kids) .cue{font-size:12.5px;line-height:1.25}
 #stage.phone #player:not(.kids) .bot{padding-top:6px;gap:10px}
 #stage.phone #player:not(.kids) button.h{padding:6px 10px;font-size:11.5px}
-#stage.phone #player:not(.kids) .next .v{font-size:13px}
+#stage.phone #player:not(.kids) .next .v,#stage.phone #player:not(.kids) .next .nn{font-size:12px}
+#stage.phone #player:not(.kids) .next .nd{font-size:11px}
 }
 @media (orientation:landscape) and (max-height:350px){
 #stage.phone #player:not(.kids){padding-top:4px;padding-bottom:6px}
@@ -2194,8 +2204,8 @@ const QUOTES = [
     const n = ROUTINES[P.key].poses.length; let sg = ''; for (let i = 0; i < n; i++) sg += `<i class="${i < s.pi ? 'd' : i === s.pi ? 'n' : ''}"></i>`; $('pSegs').innerHTML = sg;
     $('pCues').outerHTML = P.kids ? `<div class="kidline" id="pCues">${info.kidLine}</div>` : `<div class="cues" id="pCues">${info.cues.map(cueHtml).join('')}</div>`;
     const nx = P.steps[P.i + 1];
-    $('pNext').innerHTML = !nx ? 'Finish <span>· last breath</span>' : nx.p === s.p ? `Switch <span>· ${nx.side === 1 ? 'left' : 'right'} side</span>` :
-      `${P.kids ? POSE_INFO[nx.p].kid : POSE_INFO[nx.p].name} <span>· ${P.kids ? KIDS_HOLD + ' s' : holdTxt(nx.hold, POSE_INFO[nx.p].side)}</span>`;
+    $('pNext').innerHTML = !nx ? '<span class="nn">Finish</span> <span class="nd">· last breath</span>' : nx.p === s.p ? `<span class="nn">Switch</span> <span class="nd">· ${nx.side === 1 ? 'left' : 'right'} side</span>` :
+      `<span class="nn">${P.kids ? POSE_INFO[nx.p].kid : POSE_INFO[nx.p].name}</span> <span class="nd">· ${P.kids ? KIDS_HOLD + ' s' : holdTxt(nx.hold, POSE_INFO[nx.p].side)}</span>`;
     $('pOf').textContent = P.kids ? (prep ? (s.side === 1 ? 'other side!' : 'get ready') : 'seconds') : prep ? 'get set' : `left of ${fmt(s.hold)}`;
     if ($('pOfA')) $('pOfA').textContent = prep ? 'get set' : `of ${fmt(s.hold)}`;
     drawFig(); drawTime(); drawPaused();
