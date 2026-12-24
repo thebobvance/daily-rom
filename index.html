@@ -471,14 +471,15 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone #player:not(.kids) .streak .n{font-size:13px}
 #stage.phone #player:not(.kids) .art{border-radius:16px}
 #stage.phone #player:not(.kids) .art .side{display:none}
+#stage.phone #player:not(.kids) .art .ready{font-size:clamp(13px,4.2vw,22px);letter-spacing:.08em;padding:10px 16px;bottom:12px;max-width:calc(100% - 24px);box-sizing:border-box}
 #stage.phone #player:not(.kids) .paused-tag{right:10px;top:10px;font-size:11px;letter-spacing:.12em;padding:4px 8px;border-radius:8px}
 #stage.phone #player:not(.kids) .reyebrow{font-size:10px;letter-spacing:.2em;margin:0 0 6px}
 #stage.phone #player:not(.kids) .name{font-size:30px;letter-spacing:.06em;line-height:1}
 #stage.phone #player:not(.kids) .name.long{font-size:24px}
 #stage.phone #player:not(.kids) .name.xlong{font-size:20px;letter-spacing:.04em}
 #stage.phone #player:not(.kids) .sub{font-size:13px;margin-top:6px}
-#stage.phone #player:not(.kids) .stagecard{display:grid;grid-template-columns:1.32fr 1fr;gap:0;align-items:stretch;margin-top:14px;padding:18px 16px;border-radius:18px;overflow:visible;min-height:0}
-#stage.phone #player:not(.kids) .breathe-col{padding-right:12px;gap:10px;justify-content:center;min-width:0}
+#stage.phone #player:not(.kids) .stagecard{display:grid;grid-template-columns:1.32fr 1fr;gap:0;align-items:stretch;margin-top:14px;padding:18px 16px;border-radius:18px;overflow:visible;min-height:auto;height:auto!important;flex:0 0 auto}
+#stage.phone #player:not(.kids) .breathe-col{padding-right:12px;gap:10px;justify-content:center;min-width:0;overflow:hidden}
 #stage.phone #player:not(.kids) .orbrow{gap:12px;min-width:0}
 #stage.phone #player:not(.kids) .orbpad{width:96px;height:96px;overflow:visible}
 #stage.phone #player:not(.kids) .adultorb{width:80px;height:80px}
@@ -487,7 +488,8 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone #player:not(.kids) .orbn{font-size:21px}
 #stage.phone #player:not(.kids) .phlbl{font-size:16px;letter-spacing:.06em}
 #stage.phone #player:not(.kids) .phcnt{font-size:12.5px;margin-top:6px;white-space:nowrap}
-#stage.phone #player:not(.kids) .phmeta{min-width:0}
+#stage.phone #player:not(.kids) .phmeta{min-width:0;overflow:hidden}
+#stage.phone #player.prep:not(.kids) .phcnt{white-space:normal;line-height:1.2;overflow-wrap:anywhere}
 #stage.phone #player:not(.kids) .cadence{font-size:12px;gap:4px 6px;flex-wrap:nowrap;letter-spacing:.02em}
 #stage.phone #player:not(.kids) .brail{height:3px;gap:4px}
 #stage.phone #player:not(.kids) .timer-col{padding:4px 2px 4px 14px;border-left:1px solid rgba(255,255,255,.08);border-top:0;min-width:0}
@@ -519,7 +521,6 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone.portrait #player:not(.kids) .art .pimg.a>img{object-position:50% 56%}
 #stage.phone.portrait #player:not(.kids) .right{flex:1;min-height:0;display:flex;flex-direction:column}
 #stage.phone.portrait #player:not(.kids) .cues{margin-top:18px}
-@media (max-width:370px){
 #stage.phone.portrait #player:not(.kids) .stagecard{grid-template-columns:1.42fr 1fr;padding:16px 12px}
 #stage.phone.portrait #player:not(.kids) .orbpad{width:86px;height:86px}
 #stage.phone.portrait #player:not(.kids) .adultorb{width:74px;height:74px}
@@ -527,11 +528,21 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone.portrait #player:not(.kids) .orbn{font-size:20px}
 #stage.phone.portrait #player:not(.kids) .orbrow{gap:8px}
 #stage.phone.portrait #player:not(.kids) .phlbl{font-size:15px;letter-spacing:.04em}
-#stage.phone.portrait #player:not(.kids) .phcnt{font-size:12px}
-#stage.phone.portrait #player:not(.kids) .breathe-col{padding-right:12px}
-#stage.phone.portrait #player:not(.kids) .timer-col{padding-left:10px}
+#stage.phone.portrait #player:not(.kids) .phcnt{font-size:12px;white-space:nowrap}
+#stage.phone.portrait #player:not(.kids) .breathe-col{padding-right:14px;min-width:0;overflow:hidden}
+#stage.phone.portrait #player:not(.kids) .phmeta{min-width:0;overflow:hidden}
+#stage.phone.portrait #player:not(.kids) .timer-col{padding-left:12px}
 #stage.phone.portrait #player:not(.kids) .timer-col .tm{font-size:34px}
 #stage.phone.portrait #player:not(.kids) .cadence{font-size:11.5px;gap:3px 5px}
+#stage.phone.portrait #player.prep:not(.kids) .phcnt{white-space:normal;line-height:1.2}
+@media (max-width:370px){
+#stage.phone.portrait #player:not(.kids) .orbpad{width:80px;height:80px}
+#stage.phone.portrait #player:not(.kids) .adultorb{width:70px;height:70px}
+#stage.phone.portrait #player:not(.kids) .adultorb .b{width:58px;height:58px}
+#stage.phone.portrait #player:not(.kids) .phlbl{font-size:14px}
+#stage.phone.portrait #player:not(.kids) .phcnt{font-size:11.5px}
+#stage.phone.portrait #player:not(.kids) .timer-col{padding-left:10px}
+#stage.phone.portrait #player:not(.kids) .timer-col .tm{font-size:32px}
 }
 
 /* Short landscape phones: fill the full viewport width */
@@ -544,6 +555,8 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone #player:not(.kids) .art{height:100%;min-height:0;border-radius:14px}
 #stage.phone #player:not(.kids) .art .pimg.a>img{object-fit:contain;object-position:50% 56%;background:#0B0C0E}
 #stage.phone #player:not(.kids) .right{min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#stage.phone #player:not(.kids) .cues{flex:0 0 auto}
+#stage.phone #player:not(.kids) .stagecard{height:auto!important;flex:0 0 auto;min-height:auto}
 #stage.phone #player:not(.kids) .name{font-size:26px}
 #stage.phone #player:not(.kids) .name.long{font-size:20px}
 #stage.phone #player:not(.kids) .name.xlong{font-size:17px}
@@ -575,6 +588,66 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone #player:not(.kids) .cue{font-size:12px}
 #stage.phone #player:not(.kids) .stagecard{padding:10px 12px}
 #stage.phone #player:not(.kids) .art{border-radius:12px}
+}
+@media (orientation:landscape) and (max-height:440px){
+#stage.phone #player:not(.kids){padding-top:6px;padding-bottom:8px}
+#stage.phone #player:not(.kids) .top{padding-bottom:4px}
+#stage.phone #player:not(.kids) .spine-mark{height:24px}
+#stage.phone #player:not(.kids) .wordmark{font-size:12px}
+#stage.phone #player:not(.kids) .pmain{gap:12px;padding-top:6px}
+#stage.phone #player:not(.kids) .name{font-size:22px}
+#stage.phone #player:not(.kids) .name.long{font-size:18px}
+#stage.phone #player:not(.kids) .name.xlong{font-size:16px}
+#stage.phone #player:not(.kids) .sub{font-size:11px;margin-top:2px}
+#stage.phone #player:not(.kids) .reyebrow{font-size:9px;margin-bottom:2px}
+#stage.phone #player:not(.kids) .stagecard{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:10px;margin-top:6px;padding:8px 12px;height:auto!important;flex:0 0 auto}
+#stage.phone #player:not(.kids) .breathe-col{padding-right:8px;gap:6px;min-width:0;overflow:hidden}
+#stage.phone #player:not(.kids) .orbpad{width:56px;height:56px}
+#stage.phone #player:not(.kids) .adultorb{width:48px;height:48px}
+#stage.phone #player:not(.kids) .adultorb .b{width:38px;height:38px}
+#stage.phone #player:not(.kids) .orbn{font-size:15px}
+#stage.phone #player:not(.kids) .orbrow{gap:8px}
+#stage.phone #player:not(.kids) .phlbl{font-size:13px;letter-spacing:.04em}
+#stage.phone #player:not(.kids) .phcnt{font-size:11px;margin-top:3px}
+#stage.phone #player:not(.kids) .phmeta{min-width:0;overflow:hidden}
+#stage.phone #player:not(.kids) .cadence{font-size:11px;gap:3px 5px}
+#stage.phone #player:not(.kids) .timer-col{padding:2px 2px 2px 10px}
+#stage.phone #player:not(.kids) .tlbl{font-size:9.5px}
+#stage.phone #player:not(.kids) .timer-col .tm{font-size:28px;margin-top:2px}
+#stage.phone #player:not(.kids) .timer-col .of{font-size:11px;margin-top:2px}
+#stage.phone #player:not(.kids) .tbar{margin-top:6px}
+#stage.phone #player:not(.kids) .cues{margin-top:6px;gap:4px;padding-left:10px}
+#stage.phone #player:not(.kids) .cue{font-size:12.5px;line-height:1.25}
+#stage.phone #player:not(.kids) .bot{padding-top:6px;gap:10px}
+#stage.phone #player:not(.kids) button.h{padding:6px 10px;font-size:11.5px}
+#stage.phone #player:not(.kids) .next .v{font-size:13px}
+}
+@media (orientation:landscape) and (max-height:350px){
+#stage.phone #player:not(.kids){padding-top:4px;padding-bottom:6px}
+#stage.phone #player:not(.kids) .top{padding-bottom:3px}
+#stage.phone #player:not(.kids) .spine-mark{height:22px}
+#stage.phone #player:not(.kids) .pmain{gap:10px;padding-top:4px}
+#stage.phone #player:not(.kids) .name{font-size:20px}
+#stage.phone #player:not(.kids) .name.long{font-size:17px}
+#stage.phone #player:not(.kids) .sub{font-size:10.5px;margin-top:1px}
+#stage.phone #player:not(.kids) .stagecard{margin-top:4px;padding:8px 12px;gap:8px}
+#stage.phone #player:not(.kids) .breathe-col{gap:4px;padding-right:8px}
+#stage.phone #player:not(.kids) .orbpad{width:50px;height:50px}
+#stage.phone #player:not(.kids) .adultorb{width:42px;height:42px}
+#stage.phone #player:not(.kids) .adultorb .b{width:34px;height:34px}
+#stage.phone #player:not(.kids) .orbn{font-size:14px}
+#stage.phone #player:not(.kids) .orbrow{gap:6px}
+#stage.phone #player:not(.kids) .phlbl{font-size:12px}
+#stage.phone #player:not(.kids) .phcnt{font-size:10.5px;margin-top:2px}
+#stage.phone #player:not(.kids) .cadence{font-size:10.5px}
+#stage.phone #player:not(.kids) .timer-col .tm{font-size:26px}
+#stage.phone #player:not(.kids) .cues{margin-top:4px;gap:4px}
+#stage.phone #player:not(.kids) .cue{font-size:12.5px;line-height:1.2}
+#stage.phone #player:not(.kids) .bot{padding-top:4px}
+#stage.phone #player:not(.kids) button.h{padding:5px 9px;font-size:11px}
+}
+@media (orientation:landscape) and (max-height:279px){
+#stage.phone #player:not(.kids) .right{overflow-y:auto;-webkit-overflow-scrolling:touch}
 }
 
 /* ---------- Tendro sport menu (native viewport; player stage stays scaled) ---------- */
