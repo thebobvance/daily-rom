@@ -43,7 +43,7 @@ body.nav-focus [data-f]:focus{box-shadow:0 0 0 6px var(--bg),0 0 0 12px #F4F5F7,
 .top{display:flex;align-items:center;justify-content:space-between;padding-bottom:26px;border-bottom:2px solid var(--line);gap:30px}
 .eye{font-weight:700;font-size:26px;letter-spacing:5px;text-transform:uppercase;color:var(--text)}
 .ttl h1{font-weight:700;font-size:42px;line-height:1;letter-spacing:.2px;margin-top:4px;white-space:nowrap}
-.ttl h1.session{font-family:'Syne',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;line-height:1.15;white-space:normal;overflow-wrap:break-word}
+.ttl h1.session{font-family:'Syne',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;line-height:1.15;white-space:normal;overflow-wrap:normal;word-break:normal}
 .ttl .eye{display:none}
 .chips{display:flex;gap:12px;flex-wrap:wrap}
 .chip{font-weight:600;font-size:24px;padding:8px 20px;border-radius:999px;background:var(--panel2);color:#DDE1E6;border:1px solid #2E333B;white-space:nowrap}
@@ -79,7 +79,7 @@ body.pad-on .h{padding:8px 16px 8px 8px}
 .hero{display:flex;flex-direction:column;min-width:0}
 .kick{font-family:'Manrope',sans-serif;font-weight:700;font-size:28px;letter-spacing:5px;text-transform:uppercase;color:var(--muted)}
 .kick b{color:var(--acc2)}
-.hero h2{font-family:'Syne',sans-serif;font-weight:700;font-size:128px;line-height:.95;letter-spacing:.06em;text-transform:uppercase;margin-top:8px;max-width:100%;overflow-wrap:break-word}
+.hero h2{font-family:'Syne',sans-serif;font-weight:700;font-size:128px;line-height:.95;letter-spacing:.06em;text-transform:uppercase;margin-top:8px;max-width:100%;overflow-wrap:normal;word-break:normal}
 .quote{font-size:34px;font-weight:500;font-style:italic;color:#D6DADF;margin-top:22px;max-width:1080px;line-height:1.25}
 .quote cite{display:block;font-style:normal;font-size:24px;color:var(--muted);margin-top:8px;letter-spacing:1px}
 .meta{display:flex;align-items:center;flex-wrap:wrap;gap:26px;margin-top:26px}
@@ -114,7 +114,7 @@ body.pad-on .h{padding:8px 16px 8px 8px}
 .card.today{border-color:var(--sel-line);border-width:2px;background:#191D23}.card.today .w{color:var(--text)}
 .card.warrior .w{color:var(--acc2)}
 .bgrid .card .n{color:var(--acc)}
-.card .n{font-family:'Syne',sans-serif;font-weight:700;font-size:42px;line-height:1.12;letter-spacing:.12em;text-transform:uppercase;overflow-wrap:break-word}
+.card .n{font-family:'Syne',sans-serif;font-weight:700;font-size:42px;line-height:1.12;letter-spacing:.1em;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:none}
 .card .p{font-size:20px;color:#BFC4CA;line-height:1.25;margin-top:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .m{font-size:22px;font-weight:700;color:#C4C9CF}
 /* ---------- PLAYER ---------- */
@@ -126,7 +126,7 @@ body.pad-on .h{padding:8px 16px 8px 8px}
 .art .ready{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-family:'Manrope',sans-serif;font-weight:700;font-size:34px;letter-spacing:6px;text-transform:uppercase;color:#0B0C0E;background:var(--acc2);padding:8px 28px;border-radius:12px;display:none;white-space:nowrap}
 .prep .art .ready{display:block}
 .right{display:flex;flex-direction:column;min-height:0;min-width:0}
-.name{font-family:'Syne',sans-serif;font-weight:700;font-size:150px;line-height:.95;letter-spacing:.06em;text-transform:uppercase;max-width:100%;overflow-wrap:break-word;word-break:normal}
+.name{font-family:'Syne',sans-serif;font-weight:700;font-size:150px;line-height:.95;letter-spacing:.06em;text-transform:uppercase;max-width:100%;overflow-wrap:normal;word-break:normal}
 .name.long{font-size:112px}.name.xlong{font-size:92px}
 .sub{font-size:36px;font-weight:600;color:#C9CDD3;margin-top:12px}
 .sub b{color:var(--text);font-weight:700}
@@ -330,7 +330,7 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 .dtoday.hide{display:none}
 .day.sel{border-color:#F4F5F7;border-width:2px}.day.sel .w{color:#F4F5F7}
 .card{padding:18px 18px}
-.card .n{font-size:36px}
+.card .n{font-size:26px}
 .card .rel{font-size:20px;font-weight:700;color:#C4C9CF;white-space:nowrap;overflow:hidden}
 .card.today .rel{color:var(--text)}
 .card.sel{border-color:#F4F5F7;border-width:2px}
