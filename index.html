@@ -229,6 +229,8 @@ body.pad-on .h{padding:8px 16px 8px 8px}
 .spine-mark{display:block;width:auto;height:88px;flex:none;color:var(--text);object-fit:contain}
 .wordmark{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);line-height:1;font-size:32px;white-space:nowrap}
 .ttl .wordmark{margin-bottom:6px}
+#home .ttl .wordmark{margin-bottom:0}
+#home .lefttop{align-items:center}
 .portrait .brandlock{gap:16px}
 .portrait .brandlock .spine-mark{height:96px}
 .portrait .wordmark{font-size:36px}
@@ -323,8 +325,6 @@ body.pad-on .dnav{padding:0 14px}
 .dnav .ar{font:700 44px/1 'Manrope',sans-serif;margin-top:-6px}
 .dlab{display:flex;align-items:center;gap:14px;min-width:0;padding:0 4px}
 .dlab .kick{white-space:nowrap;color:#E5E8EB;letter-spacing:4px}
-.dtag{font-family:'Manrope',sans-serif;font-weight:700;font-size:24px;letter-spacing:3px;text-transform:uppercase;padding:5px 14px;border-radius:999px;border:2px solid #6A7078;color:#D5D9DE;white-space:nowrap;flex:none}
-.dtag.now{background:var(--sel);border-color:var(--sel-line);color:var(--text)}
 .dtoday{height:60px;padding:0 20px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:#E5E8EB;font-family:'Manrope',sans-serif;font-weight:700;font-size:26px;display:flex;align-items:center;gap:12px;flex:none;white-space:nowrap}
 body.pad-on .dtoday{padding:0 20px 0 8px}
 .dtoday.hide{display:none}
@@ -449,7 +449,7 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 <!-- HOME -->
 <section id="home" class="screen">
   <header class="top">
-    <div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1 id="hDate">Tonight</h1></div></div></div>
+    <div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div></div></div></div>
     <div class="righttop">
       <div class="streak"><svg width="30" height="38" viewBox="0 0 30 38"><path d="M15 2c2 7 11 11 11 21a11 11 0 0 1-22 0c0-6 4-9 5-14 2 3 3 5 3 8 3-4 4-9 3-15z" fill="#FFB02B"/></svg>
         <div><div class="n" id="hStreak">0</div><div class="t">night streak</div></div></div>
@@ -458,7 +458,7 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
   </header>
   <div class="hmain">
     <div class="hero">
-      <div class="dayb"><button data-f class="dnav" id="bDayPrev" aria-label="Previous day"><span class="ar">‹</span><span class="g rb">LB</span></button><div class="dlab"><span class="kick" id="hKick">Tonight</span><span class="dtag now" id="hDayTag">Tonight</span></div><button data-f class="dnav" id="bDayNext" aria-label="Next day"><span class="g rb">RB</span><span class="ar">›</span></button><button data-f class="dtoday hide" id="bToday"><span class="g bb">B</span>Back to today</button></div>
+      <div class="dayb"><button data-f class="dnav" id="bDayPrev" aria-label="Previous day"><span class="ar">‹</span><span class="g rb">LB</span></button><div class="dlab"><span class="kick" id="hKick">Tonight</span></div><button data-f class="dnav" id="bDayNext" aria-label="Next day"><span class="g rb">RB</span><span class="ar">›</span></button><button data-f class="dtoday hide" id="bToday"><span class="g bb">B</span>Back to today</button></div>
       <h2 id="hName">Hips Don't Lie</h2>
       <div class="quote" id="hQuote"></div>
       <div class="meta"><div class="dur" id="hDur"></div><div class="chips" id="hTags"></div></div>
@@ -1310,9 +1310,9 @@ const QUOTES = [
   function goToday() { if (!selOff) return; selOff = 0; renderHome(); if (!SHOT) $('bStart').focus(); }
   function renderHome() {
     const d = today(), x = offDate(selOff), key = selKey(), r = ROUTINES[key], q = quoteFor(x);
-    $('hDate').textContent = `${DAYS[d.getDay()]} · ${MON[d.getMonth()]} ${d.getDate()}`;
+    const hDate = $('hDate'); if (hDate) hDate.textContent = `${DAYS[d.getDay()]} · ${MON[d.getMonth()]} ${d.getDate()}`;
     $('hKick').innerHTML = `${dayLbl(x)} · ${MON[x.getMonth()]} ${x.getDate()}${r.warrior ? ' · <b>Warrior</b>' : ''}`;
-    const tag = $('hDayTag'); tag.textContent = selOff === 0 ? 'Tonight' : relTxt(selOff); tag.classList.toggle('now', selOff === 0);
+    const tag = $('hDayTag'); if (tag) { tag.textContent = selOff === 0 ? 'Tonight' : relTxt(selOff); tag.classList.toggle('now', selOff === 0); }
     $('bToday').classList.toggle('hide', selOff === 0);
     $('hName').textContent = r.name; $('hQuote').innerHTML = `“${q[0]}”<cite>— ${q[1]}</cite>`;
     const full = totalSec(buildSteps(key, true, false)), short = totalSec(buildSteps(key, false, false)), kidsT = totalSec(buildSteps(key, true, true));
