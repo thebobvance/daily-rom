@@ -373,14 +373,17 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 @media (prefers-reduced-motion:reduce){
 #player:not(.kids) .art .pimg.a>img{animation:none;will-change:auto}
 }
-/* Adult looping 3D pose videos (Xbox Edge-safe: opacity + transform only) */
-.pimg.vid{opacity:0;transition:opacity .55s ease;background:#0B0C0E}
-.pimg.vid.in{opacity:1}
+/* Adult looping orbit videos: still stays visible underneath; video fades in when ready */
+.pimg.vid{background:#0B0C0E}
 .pimg.vid>img{z-index:1;object-fit:cover}
-.pimg.vid>video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2;opacity:0;transition:opacity .35s ease;background:#0B0C0E}
+.pimg.vid>video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2;opacity:0;transition:opacity .35s ease;background:transparent;pointer-events:none}
 .pimg.vid.playing>video{opacity:1}
-.pimg.vid.mir>video{transform:scaleX(-1)}
 .pimg.vid.voff>video{display:none}
+#player:not(.kids) .art .pimg.a.vid>img{animation:none;will-change:auto}
+#player:not(.kids) .art .pimg.a>video{object-fit:cover}
+@media (prefers-reduced-motion:reduce){
+.pimg.vid>video{display:none}
+}
 .sheet .c .pimg.a>img{object-position:50% 64%}.thumb .svg .pimg.a>img{object-position:50% 60%}
 
 /* ---------- Option 2: adult Breathing Stage player ---------- */
@@ -550,7 +553,8 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 /* Portrait phones */
 #stage.phone.portrait #player:not(.kids) .pmain{display:flex;flex-direction:column;grid-template-columns:1fr;grid-template-rows:none;gap:12px;padding-top:12px;min-height:0;flex:1}
 #stage.phone.portrait #player:not(.kids) .art{flex:none;width:100%;height:clamp(210px,31vh,286px);min-height:188px}
-#stage.phone.portrait #player:not(.kids) .art .pimg.a>img{object-position:50% 56%}
+#stage.phone.portrait #player:not(.kids) .art .pimg.a>img,
+#stage.phone.portrait #player:not(.kids) .art .pimg.a>video{object-position:50% 56%}
 #stage.phone.portrait #player:not(.kids) .right{flex:1;min-height:0;display:flex;flex-direction:column}
 #stage.phone.portrait #player:not(.kids) .cues{margin-top:18px}
 #stage.phone.portrait #player:not(.kids) .stagecard{grid-template-columns:1.42fr 1fr;padding:16px 12px}
@@ -585,7 +589,8 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone #player:not(.kids) .wordmark{font-size:13px}
 #stage.phone #player:not(.kids) .pmain{display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);grid-template-rows:minmax(0,1fr);gap:18px;padding-top:8px;min-height:0;flex:1}
 #stage.phone #player:not(.kids) .art{height:100%;min-height:0;border-radius:14px}
-#stage.phone #player:not(.kids) .art .pimg.a>img{object-fit:contain;object-position:50% 56%;background:#0B0C0E}
+#stage.phone #player:not(.kids) .art .pimg.a>img,
+#stage.phone #player:not(.kids) .art .pimg.a>video{object-fit:contain;object-position:50% 56%;background:#0B0C0E}
 #stage.phone #player:not(.kids) .right{min-height:0;overflow:hidden;display:flex;flex-direction:column}
 #stage.phone #player:not(.kids) .cues{flex:0 0 auto}
 #stage.phone #player:not(.kids) .stagecard{height:auto!important;flex:0 0 auto;min-height:auto}
@@ -1093,7 +1098,7 @@ body.vp-tv .l-card p{font-size:16px}
           <button type="button" class="l-btn ghost" id="lExplore" data-f>Explore Routines</button>
         </div>
       </div>
-      <div class="l-art"><img src="./img/adult/pigeon.webp" alt="Tendro 3D pose visual"></div>
+      <div class="l-art"><img src="./img/pigeon.webp" alt="Tendro 3D pose visual"></div>
     </section>
     <section class="l-sec" id="lPillars">
       <h2>Sport pillars</h2>
@@ -1908,9 +1913,10 @@ const QUOTES = [
       figCache[k] = Mannequin.render(Mannequin.POSES[p], Object.assign({ width: w, height: h, pad: Math.round(Math.min(w, h) * 0.06), mirror },
         extra ? { glow: [{ at: mirror ? swap(info.glow) : info.glow, r: 2.3, o: kids ? .75 : .5 }] } : {},
         kids ? { glowColor: '#FFD23F', matFill: '#34449E' } : { glowColor: '#AEB6C2', matFill: '#2C333D' }));  // toned-down Volt: neutral fallback mat/glow
-      // Illustrated pose image (img/<mode>/<pose>.webp) on top of the mannequin; the mannequin shows if the image is missing or fails.
+      // Illustrated pose image on top of the mannequin; the mannequin shows if the image is missing or fails.
       const mode = kids ? 'kids' : 'adult', lst = (typeof POSE_IMG !== 'undefined' && POSE_IMG[mode]) || [];
-      if (lst.indexOf(p) >= 0) figCache[k] = `<div class="pimg ${kids ? 'k' : 'a'}${mirror ? ' mir' : ''}"><img src="./img/${mode}/${p}.webp" alt="" onerror="var d=this.parentNode;d.removeChild(this);d.className+=' off'">${figCache[k]}</div>`; }
+      const src = kids && lst.indexOf(p) >= 0 ? `./img/kids/${p}.webp` : `./img/${p}.webp`;
+      if ((kids ? ((POSE_IMG.kids || []).indexOf(p) >= 0 || (POSE_IMG.adult || []).indexOf(p) >= 0) : lst.indexOf(p) >= 0)) figCache[k] = `<div class="pimg ${kids ? 'k' : 'a'}${mirror ? ' mir' : ''}"><img src="${src}" alt="" onerror="var d=this.parentNode;d.removeChild(this);d.className+=' off'">${figCache[k]}</div>`; }
     return figCache[k];
   }
   const swap = j => j.replace(/^right/, '#').replace(/^left/, 'right').replace(/^#/, 'left');
@@ -2171,8 +2177,8 @@ const QUOTES = [
   const keysFor = cat => cat === 'all' || cat === 'rotation' ? CATALOG.slice() : CATALOG.filter(k => catOf(k) === cat);
   const countOf = cat => cat === 'all' ? CATALOG.length : cat === 'rotation' ? 14 : keysFor(cat).length;
   function poseSrc(p) {
-    const mode = st.kids ? 'kids' : 'adult', lst = (typeof POSE_IMG !== 'undefined' && POSE_IMG[mode]) || [];
-    return './img/' + (lst.indexOf(p) >= 0 ? mode : 'adult') + '/' + p + '.webp';
+    if (st.kids && typeof POSE_IMG !== 'undefined' && (POSE_IMG.kids || []).indexOf(p) >= 0) return './img/kids/' + p + '.webp';
+    return './img/' + p + '.webp';
   }
   function coverPose(r) { return (r.poses[0] && r.poses[0][0]) || 'sumo'; }
   function durOf(key, full) { return mins(totalSec(buildSteps(key, full, !!st.kids))); }
@@ -2382,8 +2388,8 @@ const QUOTES = [
     const t = new Date(d); t.setDate(d.getDate() + 1); if ($('hTomorrow')) $('hTomorrow').textContent = ROUTINES[routineFor(t)].name;
     if (typeof renderMenu === 'function') renderMenu();
   }
-  function miniImgs(r) { const mode = st.kids ? 'kids' : 'adult', lst = (typeof POSE_IMG !== 'undefined' && POSE_IMG[mode]) || [];
-    return r.poses.filter(([p]) => lst.indexOf(p) >= 0).slice(0, 4).map(([p]) => `<img src="./img/${mode}/${p}.webp" alt="" onerror="this.parentNode.removeChild(this)">`).join(''); }
+  function miniImgs(r) { const adult = (typeof POSE_IMG !== 'undefined' && POSE_IMG.adult) || [], kids = (typeof POSE_IMG !== 'undefined' && POSE_IMG.kids) || [];
+    return r.poses.filter(([p]) => (st.kids ? kids.indexOf(p) >= 0 || adult.indexOf(p) >= 0 : adult.indexOf(p) >= 0)).slice(0, 4).map(([p]) => `<img src="${poseSrc(p)}" alt="" onerror="this.parentNode.removeChild(this)">`).join(''); }
   // 14-day grid in rotation order: row 1 = Week 1 Mon..Sun, row 2 = Week 2 Mon..Sun
   function renderBrowse() {
     const d = today(), ti = dayIndex(d), set = new Set(st.days);
@@ -2409,7 +2415,7 @@ const QUOTES = [
   }
   function run() { stopTimer(); last = performance.now(); timer = setInterval(tick, 100); requestAnimationFrame(frame); }
   function stopTimer() { if (timer) clearInterval(timer); timer = null; }
-  function stopPlayer() { stopTimer(); P.steps = null; stopVoice(); const pf = $('pFig'); if (pf) { pf.dataset.k = ''; const v = pf.querySelector('video'); if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } pf.innerHTML = ''; } }
+  function stopPlayer() { stopTimer(); P.steps = null; stopVoice(); const pf = $('pFig'); if (pf) { pf.dataset.k = ''; const v = pf.querySelector('video'); if (v) { try { v.pause(); v.removeAttribute('src'); } catch (e) {} } pf.innerHTML = ''; } }
   function enterStep(noVoice) {
     const s = P.steps[P.i], info = POSE_INFO[s.p], prev = P.steps[P.i - 1];
     P.phase = 'prep'; P.left = PREP; P.spoke = {};
@@ -2471,8 +2477,57 @@ const QUOTES = [
     const lead = parts.slice(0, n).join(' '), rest = parts.slice(n).join(' ');
     return `<div class="cue"><span class="lead">${lead}</span>${rest ? ` <span class="rest">${rest}</span>` : ''}</div>`;
   }
+  function reduceMotion() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  function bindOrbitVideo(wrap, v) {
+    const show = () => {
+      if (!wrap || wrap.classList.contains('voff')) return;
+      wrap.classList.add('playing');
+      if (!P.paused) v.play().catch(() => {});
+    };
+    v.addEventListener('loadeddata', show);
+    v.addEventListener('canplay', show);
+    v.addEventListener('playing', () => { if (!wrap.classList.contains('voff')) wrap.classList.add('playing'); });
+    v.addEventListener('error', () => { wrap.classList.add('voff'); wrap.classList.remove('playing'); });
+  }
   function drawFig(force) {
     const s = P.steps[P.i], el = $('pFig'), w = el.offsetWidth || 860, h = el.offsetHeight || 760;
+    const vlst = (!P.kids && !reduceMotion() && typeof POSE_VID !== 'undefined' && POSE_VID.adult) || [];
+    if (!P.kids && !reduceMotion() && vlst.indexOf(s.p) >= 0) {
+      const vk = 'vid|' + s.p + '|' + s.side;
+      const mirror = s.side === 1;
+      const poster = './img/' + s.p + '.webp';
+      const src = './img/' + s.p + '.mp4';
+      let wrap = el.querySelector('.pimg.a.vid');
+      let v = wrap && wrap.querySelector('video');
+      if (!force && el.dataset.k === vk && v) return;
+      el.dataset.k = vk;
+      if (wrap && v && v.dataset.pose === s.p) {
+        wrap.classList.toggle('mir', mirror);
+        if (P.paused) v.pause(); else v.play().catch(() => {});
+        return;
+      }
+      if (!wrap || !v) {
+        el.innerHTML = '<div class="pimg a vid' + (mirror ? ' mir' : '') + '"><img src="' + poster + '" alt="" onerror="this.style.display=\'none\'"><video autoplay loop muted playsinline webkit-playsinline preload="auto" poster="' + poster + '"></video></div>';
+        wrap = el.firstElementChild;
+        v = wrap.querySelector('video');
+        bindOrbitVideo(wrap, v);
+      } else {
+        wrap.classList.remove('playing', 'voff');
+        wrap.classList.toggle('mir', mirror);
+        const im = wrap.querySelector('img');
+        if (im) { im.style.display = ''; im.src = poster; }
+      }
+      v.dataset.pose = s.p;
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('loop', ''); v.setAttribute('autoplay', ''); v.setAttribute('preload', 'auto');
+      v.poster = poster;
+      if (v.getAttribute('src') !== src) v.src = src;
+      if (P.paused) v.pause(); else v.play().catch(() => {});
+      return;
+    }
     const k = s.p + s.side + w + h + (P.kids ? 'k' : '');
     if (!force && el.dataset.k === k) return; el.dataset.k = k;
     el.innerHTML = fig(s.p, s.side === 1, w, h, true, P.kids);
