@@ -723,7 +723,7 @@ body.has-gamepad .m-hint{display:inline-flex}
 body.vp-mobile #menu{padding:14px 12px 0}
 body.vp-mobile .m-top{height:44px}
 body.vp-mobile .m-tabs{margin-top:16px;padding:4px;gap:4px;border-radius:14px;background:#0F1115;border:1px solid #232833;flex-wrap:wrap}
-body.vp-mobile .m-tab{flex:1 1 calc(33.333% - 4px);min-width:0;height:34px;padding:0 6px;border-radius:10px;font-size:11px;letter-spacing:.08em;white-space:nowrap}
+body.vp-mobile .m-tab{flex:1 1 calc(25% - 4px);min-width:0;height:34px;padding:0 4px;border-radius:10px;font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
 body.vp-mobile .m-tab small{display:none}
 body.vp-mobile .m-hero{position:relative;margin-top:14px;min-height:268px;height:auto;border-radius:20px;overflow:hidden;border:1px solid #2A313C;background:linear-gradient(160deg,#171B21 0%,#101317 60%,#0C0E11 100%);flex:none}
 body.vp-mobile .m-hero .art{position:absolute;right:-26px;top:28px;width:200px;height:180px}
@@ -1615,6 +1615,9 @@ const ROUTINES = {
   golfRotation:{ name: 'Rotation & X-Factor', category: 'golf', tags: ['Thoracic rotation', 'Shoulders', 'Lats'], tagline: 'Upper-back rotation, lats, shoulders and wrists for thorax-pelvis separation, for evenings and off-days', poses: [['wrist', 120], ['puppy', 180], ['threadNeedle', 120], ['childWide', 120], ['sphinx', 120], ['twistedCross', 120], ['supineTwist', 90]] },
   golfHips:  { name: 'Hips & Swing Base', category: 'golf', tags: ['Hips', 'Ankles', 'Glutes'], tagline: 'Ankles, adductors, hip flexors and glutes for a stable base that rotates without borrowing from the low back — evenings and off-days', poses: [['sumo', 120], ['toeSquat', 90], ['lizard', 120], ['frog', 150], ['pigeon', 120], ['figure4', 90], ['legsWall', 180]] },
   golfPostRound:{ name: 'Post-Round Decompress', category: 'golf', tags: ['Recovery', 'Wrists', 'Spine'], tagline: 'Down-regulation after 18 holes: feet, wrists, hips, gentle spine and long relaxed holds', poses: [['toeSquat', 90], ['wrist', 120], ['lizard', 90], ['childWide', 120], ['figure4', 120], ['supineTwist', 90], ['legsWall', 240]] },
+  hyroxSleds:{ name: 'Sleds, Lunges & Quads', category: 'hyrox', tags: ['Quads', 'Hip flexors', 'Ankles'], tagline: 'Feet, ankles, quads and hip flexors after sled pushes, sandbag lunges and wall balls, for post-session, evenings and recovery days', poses: [['toeSquat', 90], ['couch', 120], ['halfSaddle', 90], ['dragon', 120], ['frog', 150], ['pigeon', 90], ['legsWall', 180]] },
+  hyroxErg:  { name: 'Erg, Carry & Upper Back', category: 'hyrox', tags: ['Lats', 'Forearms', 'Hamstrings'], tagline: 'Wrists, lats, upper back and hamstrings after SkiErg, rowing, sled pulls, burpee broad jumps and farmers carries, for post-session, evenings and recovery days', poses: [['wrist', 120], ['puppy', 180], ['childWide', 120], ['sphinx', 120], ['twistedCross', 120], ['strapHamstring', 120], ['legsWall', 180]] },
+  hyroxFlush:{ name: 'Post-Race & Run Flush', category: 'hyrox', tags: ['Recovery', 'Feet', 'Calves'], tagline: 'Feet, calves, hip flexors, glutes and a calm spine after 8 x 1 km compromised running, a HYROX simulation or race day, for evenings and recovery days', poses: [['toeSquat', 90], ['dragon', 90], ['childWide', 120], ['strapHamstring', 120], ['figure4', 120], ['supineTwist', 90], ['legsWall', 240]] },
 };
 // 14-day rotation (Mon..Sun x2). Anchor is a Monday.
 const ROTATION = ['hips', 'upper', 'neutral', 'deep', 'front', 'shoulder', 'theseus', 'ground', 'open', 'backBurner', 'longGame', 'sitBones', 'reset', 'achilles'];
@@ -1905,18 +1908,19 @@ const QUOTES = [
 
 
   // ---------- sport menu ----------
-  const CATALOG = ['squatLower', 'hinge', 'press', 'fullLift', 'guard', 'grips', 'postRoll', 'golfRotation', 'golfHips', 'golfPostRound'].concat(ROTATION);
+  const CATALOG = ['squatLower', 'hinge', 'press', 'fullLift', 'guard', 'grips', 'postRoll', 'golfRotation', 'golfHips', 'golfPostRound', 'hyroxSleds', 'hyroxErg', 'hyroxFlush'].concat(ROTATION);
   const CATS = [
     { id: 'all', label: 'All' },
     { id: 'lifting', label: 'Lifting' },
     { id: 'bjj', label: 'BJJ' },
     { id: 'golf', label: 'Golf' },
+    { id: 'hyrox', label: 'HYROX' },
     { id: 'daily', label: 'Daily' },
     { id: 'rotation', label: 'Rotation' }
   ];
   let menuCat = 'all', menuKey = 'squatLower', menuRot = false;
   const catOf = key => (ROUTINES[key] && ROUTINES[key].category) || 'daily';
-  const catLabel = c => c === 'lifting' ? 'Lifting' : c === 'bjj' ? 'BJJ' : c === 'golf' ? 'Golf' : 'Daily';
+  const catLabel = c => c === 'lifting' ? 'Lifting' : c === 'bjj' ? 'BJJ' : c === 'golf' ? 'Golf' : c === 'hyrox' ? 'HYROX' : 'Daily';
   const keysFor = cat => cat === 'all' || cat === 'rotation' ? CATALOG.slice() : CATALOG.filter(k => catOf(k) === cat);
   const countOf = cat => cat === 'all' ? CATALOG.length : cat === 'rotation' ? 14 : keysFor(cat).length;
   function poseSrc(p) {
