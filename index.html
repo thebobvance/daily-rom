@@ -994,7 +994,7 @@ body.landing-on #menu{display:none!important}
 .l-sub{margin-top:14px;color:#C9CFD8;font-size:16px;line-height:1.45;font-weight:500;max-width:38em}
 .l-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .l-btn{height:48px;padding:0 20px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;border:0}
-.l-cta .l-btn{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.l-cta .l-btn{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .l-btn.go{background:var(--acc);color:#0B0D10}
 .l-btn.ghost{background:transparent;color:var(--text);border:1px solid #2E3541}
 .l-art{position:relative;min-height:280px;border-radius:24px;overflow:hidden;background:radial-gradient(80% 80% at 60% 40%,#171B21 0%,#0B0D10 72%)}
@@ -1036,6 +1036,10 @@ body.vp-tv .l-card p{font-size:16px}
   .l-art,.l-art img{min-height:200px}
   .l-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
   .l-built{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .l-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;flex-wrap:nowrap}
+  .l-cta .l-btn{width:100%;min-width:0;font-size:clamp(11.5px,3.2vw,12px);letter-spacing:.05em;padding:0 10px;white-space:nowrap}
 }
 @media (max-width:420px){
   .l-wrap{padding:16px 14px 28px}
