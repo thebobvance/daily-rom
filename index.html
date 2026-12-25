@@ -1,33 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0B0C0E">
-<meta name="description" content="Tendro — daily stretching, mobility, and preventative PT.">
+<meta name="theme-color" content="#0B0D10">
+<meta name="description" content="Tendro — guided mobility for people who actually train. 27 voice-guided sessions across Lifting, BJJ, Golf, HYROX, and Daily recovery. Full or Short. Zero accounts.">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tendro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="canonical" href="https://tendro.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tendro">
-<meta property="og:description" content="Daily stretching, mobility, and preventative PT.">
-<meta property="og:image" content="img/brand/lockup-horizontal-on-obsidian.png">
+<meta property="og:url" content="https://tendro.app/">
+<meta property="og:title" content="Tendro — Guided mobility for people who actually train">
+<meta property="og:description" content="27 voice-guided sessions across Lifting, BJJ, Golf, HYROX, and Daily recovery. Full or Short. Zero accounts.">
+<meta property="og:image" content="https://tendro.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tendro">
-<meta name="twitter:description" content="Daily stretching, mobility, and preventative PT.">
-<meta name="twitter:image" content="img/brand/lockup-horizontal-on-obsidian.png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="img/brand/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="twitter:title" content="Tendro — Guided mobility for people who actually train">
+<meta name="twitter:description" content="27 voice-guided sessions across Lifting, BJJ, Golf, HYROX, and Daily recovery. Full or Short. Zero accounts.">
+<meta name="twitter:image" content="https://tendro.app/og-card.png">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.json">
 <title>Tendro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0B0C0E;--panel:#14171C;--panel2:#1C2027;--line:#262A31;--text:#F4F5F7;--muted:#9AA0A8;--acc:#C8FF2E;--acc2:#FFB02B;--acc-dim:rgba(200,255,46,.14);
+:root{--bg:#0B0D10;--panel:#14171C;--panel2:#1C2027;--line:#262A31;--text:#F4F4F0;--muted:#9AA0A8;--acc:#C8FF2E;--acc2:#FFB02B;--acc-dim:rgba(200,255,46,.14);
   /* toned-down Volt: neutral selection + lifted pose tiles */
   --sel:#232831;--sel-line:#F4F5F7;--tile:#1E232A;--tile-hi:#2A3039;--tile-line:#2E343D}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:var(--bg)}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);max-width:100%}
+body.landing-on{overflow:hidden}
 body{font-family:'Manrope','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);-webkit-tap-highlight-color:transparent;user-select:none}
 .cond,h1,h2,.name,.tm,.btn,.seg,.eye{font-family:'Manrope','Segoe UI',sans-serif}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
@@ -721,7 +727,20 @@ body.has-gamepad .m-hint{display:inline-flex}
 
 /* mobile */
 body.vp-mobile #menu{padding:14px 12px 0}
-body.vp-mobile .m-top{height:44px}
+body.vp-mobile .m-top{height:44px;gap:8px}
+body.vp-mobile .m-brand{gap:8px;min-width:0;flex:1}
+body.vp-mobile .m-brand img{height:32px}
+body.vp-mobile .m-wm{font-size:16px;letter-spacing:.14em}
+body.vp-mobile .m-right{gap:6px;flex:none}
+body.vp-mobile .m-about{height:28px;padding:0 8px;font-size:10px;letter-spacing:.06em}
+body.vp-mobile .m-streak,body.vp-mobile .m-kids{height:28px}
+@media (max-width:370px){
+  body.vp-mobile .m-wm{font-size:13.5px;letter-spacing:.08em}
+  body.vp-mobile .m-brand img{height:26px}
+  body.vp-mobile .m-about{padding:0 6px;font-size:9.5px}
+  body.vp-mobile .m-streak{padding:0 7px}
+  body.vp-mobile .m-kids{padding:0 4px 0 8px;font-size:11px}
+}
 body.vp-mobile .m-tabs{margin-top:16px;padding:4px;gap:4px;border-radius:14px;background:#0F1115;border:1px solid #232833;flex-wrap:wrap}
 body.vp-mobile .m-tab{flex:1 1 calc(25% - 4px);min-width:0;height:34px;padding:0 4px;border-radius:10px;font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
 body.vp-mobile .m-tab small{display:none}
@@ -775,10 +794,10 @@ body.vp-desk .m-tab small{font-size:11px;background:#0F1115;border-radius:999px;
 body.vp-desk .m-tab.on{background:var(--acc);border-color:var(--acc);color:#0B0C0E}
 body.vp-desk .m-tab.on small{background:rgba(11,12,14,.14);color:#0B0C0E}
 body.vp-desk .m-dmain{flex:1;display:grid;grid-template-columns:1fr 372px;gap:24px;margin-top:18px;min-height:0}
-body.vp-desk .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start;overflow:auto;padding-right:4px}
-body.vp-desk .m-dcard{border-radius:18px;background:var(--panel);border:1px solid #232833;overflow:hidden;display:flex;flex-direction:column}
+body.vp-desk .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start;grid-auto-rows:max-content;overflow:auto;padding-right:4px;min-height:0}
+body.vp-desk .m-dcard{border-radius:18px;background:var(--panel);border:1px solid #232833;overflow:hidden;display:flex;flex-direction:column;min-height:max-content}
 body.vp-desk .m-dcard.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 18px 50px -24px rgba(200,255,46,.35)}
-body.vp-desk .m-dcard .img{height:104px;position:relative;overflow:hidden;background:#050B0A}
+body.vp-desk .m-dcard .img{height:104px;flex:none;position:relative;overflow:hidden;background:#050B0A}
 body.vp-desk .m-dcard .img img{width:100%;height:100%;object-fit:cover;display:block}
 body.vp-desk .m-dcard .badge{position:absolute;top:10px;left:10px;z-index:2;font-family:'Syne',sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:rgba(11,12,14,.7);border:1px solid rgba(255,255,255,.08);color:#9AA3B2}
 body.vp-desk .m-dcard.sel .badge{background:var(--acc);color:#0B0C0E;border-color:var(--acc)}
@@ -917,12 +936,199 @@ body.vp-mobile .m-rot h2{font-size:28px}
 body.vp-mobile .m-rot .day .r{font-size:11px;height:32px}
 body.vp-mobile .m-rot .dayb{flex-wrap:wrap;height:auto}
 
+/* ---------- menu polish: About, overflow, landscape ---------- */
+.m-about{height:32px;padding:0 11px;border-radius:999px;border:1px solid #232833;background:var(--panel);color:#9AA3B2;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+body.vp-desk .m-about,body.vp-tv .m-about{height:38px;padding:0 14px;font-size:13px}
+body.vp-tv .m-about{height:48px;padding:0 18px;font-size:16px}
+#menu,#landing{max-width:100vw}
+.m-tabs{max-width:100%;min-width:0}
+.m-tab{min-width:0}
+body.vp-desk .m-tabs,body.vp-tv .m-tabs{flex-wrap:wrap}
+body.vp-desk .m-dmain,body.vp-desk .m-grid,body.vp-tv .m-tvhero,body.vp-tv .m-row{min-width:0;max-width:100%}
+@media (orientation:landscape) and (max-height:520px){
+  body.vp-mobile #menu{padding:8px 12px 0}
+  body.vp-mobile .m-top{height:34px}
+  body.vp-mobile .m-brand img{height:28px}
+  body.vp-mobile .m-wm{font-size:16px}
+  body.vp-mobile .m-about,body.vp-mobile .m-streak,body.vp-mobile .m-kids{height:28px;font-size:11px}
+  body.vp-mobile .m-tabs{margin-top:8px;flex-wrap:nowrap;overflow:hidden}
+  body.vp-mobile .m-tab{flex:1 1 0;height:30px;font-size:9.5px;letter-spacing:.04em;padding:0 2px}
+  body.vp-mobile #menu .m-mobile{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto minmax(0,1fr);gap:8px 10px;padding-top:8px;min-height:0}
+  body.vp-mobile #menu .m-hero{grid-column:1;grid-row:1 / span 2}
+  body.vp-mobile #menu .m-sec{grid-column:2;grid-row:1;margin:0 2px 0}
+  body.vp-mobile #menu .m-scroll{grid-column:2;grid-row:2;min-height:0}
+  body.vp-mobile .m-hero{margin-top:0;min-height:0;height:100%}
+  body.vp-mobile .m-hero .in{min-height:0;height:100%;padding:12px}
+  body.vp-mobile .m-hero h2{font-size:18px;max-width:100%}
+  body.vp-mobile .m-hero .tg{display:none}
+  body.vp-mobile .m-hero .art{width:140px;height:120px;top:18px;right:-10px}
+  body.vp-mobile .m-sec{margin:0 2px 6px}
+  body.vp-mobile .m-scroll{padding-bottom:8px}
+  body.vp-mobile .m-card{margin-bottom:6px;padding:6px 8px}
+  body.vp-mobile .m-card .th{width:64px;height:50px}
+  body.vp-mobile .m-card h4{font-size:12px}
+  body.vp-mobile .m-rot{padding:8px 0}
+  body.vp-mobile .m-rot h2{font-size:22px}
+}
+@media (orientation:landscape) and (max-height:330px){
+  body.vp-mobile #menu{padding:6px 10px 0}
+  body.vp-mobile .m-hero .sub{display:none}
+  body.vp-mobile .m-cta{height:34px;font-size:13px}
+  body.vp-mobile .m-card .m-tags{display:none}
+}
+
+/* ---------- landing ---------- */
+#landing{display:none;position:fixed;inset:0;z-index:9;background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;overflow:auto;-webkit-overflow-scrolling:touch}
+#landing.on{display:block}
+body.landing-on #menu,body.landing-on #stage{visibility:hidden;pointer-events:none}
+body.landing-on #menu{display:none!important}
+.l-wrap{width:min(1180px,100%);margin:0 auto;padding:22px 22px 36px;box-sizing:border-box}
+.l-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.l-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.l-brand img{display:block;height:42px;width:auto}
+.l-wm{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-size:22px;line-height:1}
+.l-open{height:40px;padding:0 16px;border-radius:12px;border:1px solid #2A313C;background:var(--panel);color:var(--text);font-weight:700;font-size:13px;cursor:pointer}
+.l-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center;margin-top:28px}
+.l-kicker{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-size:12px}
+.l-hero h1{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:clamp(28px,4.4vw,56px);line-height:1.02;margin-top:12px;color:var(--text)}
+.l-sub{margin-top:14px;color:#C9CFD8;font-size:16px;line-height:1.45;font-weight:500;max-width:38em}
+.l-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.l-btn{height:48px;padding:0 20px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;border:0}
+.l-btn.go{background:var(--acc);color:#0B0D10}
+.l-btn.ghost{background:transparent;color:var(--text);border:1px solid #2E3541}
+.l-art{position:relative;min-height:280px;border-radius:24px;overflow:hidden;background:radial-gradient(80% 80% at 60% 40%,#171B21 0%,#0B0D10 72%)}
+.l-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;min-height:280px;
+  -webkit-mask-image:radial-gradient(ellipse 78% 78% at 55% 48%,#000 46%,transparent 82%);
+  mask-image:radial-gradient(ellipse 78% 78% at 55% 48%,#000 46%,transparent 82%)}
+.l-sec{margin-top:42px}
+.l-sec h2{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:18px}
+.l-sec .lead{margin-top:8px;color:#9AA3B2;font-size:14px;font-weight:500}
+.l-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.l-pillar{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border-radius:18px;background:var(--panel);border:1px solid #232833;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.l-pillar b{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:16px}
+.l-pillar span{color:#9AA3B2;font-size:13px;font-weight:600}
+.l-pillar:hover,.l-pillar:focus{border-color:var(--acc)}
+.l-built{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.l-card{padding:16px;border-radius:18px;background:var(--panel);border:1px solid #232833;min-width:0}
+.l-card h3{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;line-height:1.25}
+.l-card p{margin-top:8px;color:#C9CFD8;font-size:13.5px;line-height:1.4;font-weight:500}
+.l-foot{margin-top:42px;padding-top:18px;border-top:1px solid #1B1F26;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;color:#9AA3B2;font-size:13px;font-weight:600}
+.l-foot a,.l-foot button{color:#C9CFD8;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+.l-foot .ready{color:var(--acc);letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+#lModal{display:none;position:fixed;inset:0;z-index:12;background:rgba(5,6,8,.78);align-items:center;justify-content:center;padding:18px}
+#lModal.on{display:flex}
+#lModal .box{width:min(520px,100%);padding:24px;border-radius:20px;background:var(--panel);border:1px solid #2A313C}
+#lModal h3{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:20px}
+#lModal p{margin-top:10px;color:#C9CFD8;font-size:15px;line-height:1.45}
+#lModal .l-btn{margin-top:18px}
+body.vp-tv .l-wrap{width:min(1480px,100%);padding:36px 48px 48px}
+body.vp-tv .l-brand img{height:62px}
+body.vp-tv .l-wm{font-size:34px}
+body.vp-tv .l-hero h1{font-size:64px}
+body.vp-tv .l-sub{font-size:22px}
+body.vp-tv .l-btn{height:58px;font-size:18px;padding:0 26px}
+body.vp-tv .l-pillar b{font-size:20px}
+body.vp-tv .l-card h3{font-size:18px}
+body.vp-tv .l-card p{font-size:16px}
+@media (max-width:959px){
+  .l-hero{grid-template-columns:1fr;gap:18px;margin-top:18px}
+  .l-art,.l-art img{min-height:200px}
+  .l-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .l-built{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .l-wrap{padding:16px 14px 28px}
+  .l-built{grid-template-columns:1fr}
+  .l-hero h1{font-size:28px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .l-wrap{padding:10px 16px 18px}
+  .l-brand img{height:28px}
+  .l-wm{font-size:16px}
+  .l-open{height:32px;font-size:12px}
+  .l-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;margin-top:10px;align-items:center}
+  .l-hero h1{font-size:22px;margin-top:6px}
+  .l-sub{font-size:12.5px;margin-top:8px}
+  .l-cta{margin-top:10px}
+  .l-btn{height:36px;font-size:13px;padding:0 14px}
+  .l-art,.l-art img{min-height:148px}
+  .l-sec{margin-top:18px}
+  .l-pillars{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .l-pillar{padding:10px}
+  .l-built{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .l-card{padding:10px}
+  .l-card p{font-size:12px}
+  .l-foot{margin-top:18px}
+}
+@media (orientation:landscape) and (max-height:330px){
+  .l-hero h1{font-size:18px}
+  .l-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .l-art,.l-art img{min-height:120px}
+  .l-built{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style></head>
 <body>
+<div id="landing">
+  <div class="l-wrap">
+    <header class="l-top">
+      <div class="l-brand"><img class="spine-mark" data-spine="delicate" src="./img/brand/spine-delicate-bone.svg" alt=""><div class="l-wm">TENDRO</div></div>
+      <button type="button" class="l-open" id="lOpen" data-f>Open Tendro</button>
+    </header>
+    <section class="l-hero">
+      <div>
+        <div class="l-kicker">Guided mobility</div>
+        <h1>Guided mobility for people who actually train.</h1>
+        <p class="l-sub">27 voice-guided sessions across Lifting, BJJ, Golf, HYROX, and Daily recovery — Full or Short, zero accounts.</p>
+        <div class="l-cta">
+          <button type="button" class="l-btn go" id="lStart" data-f>Start Training</button>
+          <button type="button" class="l-btn ghost" id="lExplore" data-f>Explore Routines</button>
+        </div>
+      </div>
+      <div class="l-art"><img src="./img/adult/pigeon.webp" alt="Tendro 3D pose visual"></div>
+    </section>
+    <section class="l-sec" id="lPillars">
+      <h2>Sport pillars</h2>
+      <p class="lead">Jump straight into a filtered library. Counts are the live Tendro catalog.</p>
+      <div class="l-pillars">
+        <button type="button" class="l-pillar" data-f data-cat="lifting"><b>Lifting</b><span>4 routines</span></button>
+        <button type="button" class="l-pillar" data-f data-cat="bjj"><b>BJJ</b><span>3 routines</span></button>
+        <button type="button" class="l-pillar" data-f data-cat="golf"><b>Golf</b><span>3 routines</span></button>
+        <button type="button" class="l-pillar" data-f data-cat="hyrox"><b>HYROX</b><span>3 routines</span></button>
+        <button type="button" class="l-pillar" data-f data-cat="daily"><b>Daily</b><span>14 routines</span></button>
+        <button type="button" class="l-pillar" data-f data-cat="rotation"><b>Rotation</b><span>14-day Daily sequence</span></button>
+      </div>
+    </section>
+    <section class="l-sec">
+      <h2>Built for real training</h2>
+      <p class="lead">Hands-free sessions that stay on the device in front of you.</p>
+      <div class="l-built">
+        <article class="l-card"><h3>Hands-free voice &amp; 3D cues</h3><p>Calm Steffan voice guidance with crisp 3D pose visuals, so you can stay in the hold.</p></article>
+        <article class="l-card"><h3>Every screen &amp; orientation</h3><p>Phone portrait and landscape, desktop, and home-gym TV. Gamepad hints appear only when a controller is connected.</p></article>
+        <article class="l-card"><h3>Full or Short modes</h3><p>Pick Full or Short before you start. Most sessions land between 8 and 24 minutes; Warrior nights run longer.</p></article>
+        <article class="l-card"><h3>Zero accounts, zero tracking</h3><p>No sign-in. Streaks and preferences stay locally on your device.</p></article>
+      </div>
+    </section>
+    <footer class="l-foot">
+      <span class="ready">tendro.app ready</span>
+      <button type="button" id="lPrivacy" data-f>Privacy</button>
+      <button type="button" id="lTerms" data-f>Disclaimer / Terms</button>
+      <a href="mailto:hello@tendro.app">hello@tendro.app</a>
+    </footer>
+  </div>
+  <div id="lModal" role="dialog" aria-modal="true">
+    <div class="box">
+      <h3 id="lModalT">Privacy</h3>
+      <p id="lModalP"></p>
+      <button type="button" class="l-btn go" id="lModalX" data-f>Close</button>
+    </div>
+  </div>
+</div>
 <div id="menu">
   <header class="m-top">
-    <div class="m-brand"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="m-wm">TENDRO</div></div>
+    <div class="m-brand"><img class="spine-mark" data-spine="delicate" src="./img/brand/spine-delicate-bone.svg" alt=""><div class="m-wm">TENDRO</div></div>
     <div class="m-right">
+      <button type="button" class="m-about" id="mAbout" data-f>About</button>
       <div class="m-streak"><svg viewBox="0 0 30 38"><path d="M15 2c2 7 11 11 11 21a11 11 0 0 1-22 0c0-6 4-9 5-14 2 3 3 5 3 8 3-4 4-9 3-15z" fill="#FFB02B"/></svg><b id="mStreak">0</b></div>
       <button type="button" class="m-kids" id="mKids" data-f>Kids<span class="sw"></span></button>
     </div>
@@ -1014,7 +1220,7 @@ body.vp-mobile .m-rot .dayb{flex-wrap:wrap;height:auto}
 <!-- HOME -->
 <section id="home" class="screen">
   <header class="top">
-    <div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div></div></div></div>
+    <div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="./img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div></div></div></div>
     <div class="righttop">
       <div class="streak"><svg width="30" height="38" viewBox="0 0 30 38"><path d="M15 2c2 7 11 11 11 21a11 11 0 0 1-22 0c0-6 4-9 5-14 2 3 3 5 3 8 3-4 4-9 3-15z" fill="#FFB02B"/></svg>
         <div><div class="n" id="hStreak">0</div><div class="t">night streak</div></div></div>
@@ -1046,7 +1252,7 @@ body.vp-mobile .m-rot .dayb{flex-wrap:wrap;height:auto}
 </section>
 <!-- BROWSE -->
 <section id="browse" class="screen">
-  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1>Pick a session</h1></div></div></div>
+  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="./img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1>Pick a session</h1></div></div></div>
     <div class="righttop"><div class="kick">14-day rotation · Week 1 on top, Week 2 below · Sundays are Warrior nights</div></div></header>
   <div class="bgrid" id="bGrid"></div>
   <footer class="bot"><div class="hints"><div class="h"><span class="g a">A</span>Choose</div><div class="h"><span class="g dp">✚</span>Move</div><button data-f class="h" id="bBack"><span class="g bb">B</span>Back</button></div><div></div></footer>
@@ -1054,7 +1260,7 @@ body.vp-mobile .m-rot .dayb{flex-wrap:wrap;height:auto}
 <!-- PLAYER -->
 <section id="player" class="screen">
   <header class="top">
-    <div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><span class="kidsbadge">KIDS</span></div></div><div class="chips" id="pTags"></div><div class="kbrand"><span class="kpill">Stretch Time</span><h1 class="kname" id="kName"></h1></div></div>
+    <div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="./img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><span class="kidsbadge">KIDS</span></div></div><div class="chips" id="pTags"></div><div class="kbrand"><span class="kpill">Stretch Time</span><h1 class="kname" id="kName"></h1></div></div>
     <div class="righttop"><div class="kstars" id="kStars"></div><div class="prog"><div class="lbl"><b id="pIdx">1</b> / <span id="pCnt">4</span></div><div class="segs" id="pSegs"></div></div>
       <div class="streak"><svg width="30" height="38" viewBox="0 0 30 38"><path d="M15 2c2 7 11 11 11 21a11 11 0 0 1-22 0c0-6 4-9 5-14 2 3 3 5 3 8 3-4 4-9 3-15z" fill="#FFB02B"/></svg><div><div class="n" id="pStreak">0</div><div class="t">night streak</div></div></div></div>
   </header>
@@ -1103,7 +1309,7 @@ body.vp-mobile .m-rot .dayb{flex-wrap:wrap;height:auto}
 </section>
 <!-- FINISH -->
 <section id="finish" class="screen">
-  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><div class="eye">Tendro · Evening</div><h1 class="session" id="fRoutine"></h1></div></div></div>
+  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="./img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><div class="eye">Tendro · Evening</div><h1 class="session" id="fRoutine"></h1></div></div></div>
     <div class="righttop"><div class="kick" id="fDate"></div></div></header>
   <div class="fmain">
     <div class="done"><h2 id="fHead">Done<span>.</span></h2><div class="what" id="fWhat"></div>
@@ -1116,7 +1322,7 @@ body.vp-mobile .m-rot .dayb{flex-wrap:wrap;height:auto}
 </section>
 <!-- POSE SHEET (reference / QA) -->
 <section id="poses" class="screen">
-  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1>Every pose, right side shown</h1></div></div></div><div class="righttop"><div class="kick" id="sCount"></div></div></header>
+  <header class="top"><div class="lefttop"><div class="brandlock"><img class="spine-mark" data-spine="delicate" src="./img/brand/spine-delicate-bone.svg" alt=""><div class="ttl"><div class="wordmark">TENDRO</div><h1>Every pose, right side shown</h1></div></div></div><div class="righttop"><div class="kick" id="sCount"></div></div></header>
   <div class="sheet" id="sGrid"></div>
 </section>
 <div id="toast"></div>
@@ -1127,8 +1333,8 @@ body.vp-mobile .m-rot .dayb{flex-wrap:wrap;height:auto}
 <script>
 const POSE_IMG = {"adult": ["boundAngle", "childWide", "couch", "dragon", "figure4", "frog", "halfSaddle", "legsWall", "lizard", "pigeon", "puppy", "sphinx", "strapHamstring", "sumo", "supineTwist", "threadNeedle", "toeSquat", "twistedCross", "wrist"], "kids": ["boundAngle", "childWide", "couch", "dragon", "figure4", "frog", "halfSaddle", "legsWall", "lizard", "pigeon", "puppy", "sphinx", "strapHamstring", "sumo", "supineTwist", "toeSquat", "twistedCross", "wrist"]};
 const POSE_VID = {"adult": ["boundAngle", "childWide", "couch", "dragon", "figure4", "frog", "halfSaddle", "legsWall", "lizard", "pigeon", "puppy", "sphinx", "strapHamstring", "sumo", "supineTwist", "threadNeedle", "toeSquat", "twistedCross", "wrist"]};
-const VOICE = {"adult": {"Arm straight out, palm down.": "audio/voice/adult/d6d39fda24a8.mp3", "Arms long, forehead or chin down.": "audio/voice/adult/9b269425ab64.mp3", "Arms long, forehead rests.": "audio/voice/adult/8746efb94a6c.mp3", "Arms out in a T, shoulders heavy.": "audio/voice/adult/3c4ae6ff7c29.mp3", "Arms out, palms up.": "audio/voice/adult/872f32e7c827.mp3", "Back flat on the floor, head down.": "audio/voice/adult/69d5558263f5.mp3", "Back flat — pull the bottom knee in only if it stays flat.": "audio/voice/adult/6e0fffc1127a.mp3", "Back off to a lower prop if it pinches.": "audio/voice/adult/72f457ec188f.mp3", "Breathe into the ribs.": "audio/voice/adult/cc82d3e391f9.mp3", "Chest up, spine long.": "audio/voice/adult/4f8918b66f95.mp3", "Elbows under the shoulders.": "audio/voice/adult/db03f08c2bff.mp3", "First up, Bound Angle. Get into position.": "audio/voice/adult/14b10d35d20e.mp3", "First up, Couch Stretch, right knee back. Get into position.": "audio/voice/adult/94db085139cf.mp3", "First up, Low Dragon, right foot forward. Get into position.": "audio/voice/adult/aa93be913e99.mp3", "First up, Pigeon, right leg forward. Get into position.": "audio/voice/adult/f8ecbd3708c3.mp3", "First up, Sphinx. Get into position.": "audio/voice/adult/ce5c69e796c9.mp3", "First up, Toe Squat. Get into position.": "audio/voice/adult/2ba6f8febb01.mp3", "First up, Wrist Stretch. Get into position.": "audio/voice/adult/d0d05cb19657.mp3", "Flex the crossed foot.": "audio/voice/adult/a5b03a43a285.mp3", "Forearms down, knees wide, shins parallel.": "audio/voice/adult/c3c4f8f9877a.mp3", "Front foot outside the hands.": "audio/voice/adult/2ddb83388c3b.mp3", "Front shin as parallel as your hips allow.": "audio/voice/adult/0058a1a43008.mp3", "Hands down inside the front foot.": "audio/voice/adult/ef67081f9eb5.mp3", "Hands on the thighs, chest tall.": "audio/voice/adult/d593cdaa30be.mp3", "Hands or a block — keep the back flat.": "audio/voice/adult/f584dfcd2fce.mp3", "Hips back toward the heels.": "audio/voice/adult/453de66497b1.mp3", "Hips stacked over knees.": "audio/voice/adult/9fdec4f661cf.mp3", "Hold for 1 and a half minutes.": "audio/voice/adult/f486c304aacb.mp3", "Hold for 1 and a half minutes. Breathe in for eight, hold for four, and out for ten.": "audio/voice/adult/46f9d0871787.mp3", "Hold for 1 minute.": "audio/voice/adult/1da678e0a79f.mp3", "Hold for 1 minute. Breathe in for eight, hold for four, and out for ten.": "audio/voice/adult/6043e5b240aa.mp3", "Hold for 2 and a half minutes.": "audio/voice/adult/41091f280838.mp3", "Hold for 2 and a half minutes. Breathe in for eight, hold for four, and out for ten.": "audio/voice/adult/5baa6118fff2.mp3", "Hold for 2 minutes.": "audio/voice/adult/3bdafe199331.mp3", "Hold for 2 minutes. Breathe in for eight, hold for four, and out for ten.": "audio/voice/adult/6c92c074ad15.mp3", "Hold for 3 and a half minutes.": "audio/voice/adult/ada0ca9128d7.mp3", "Hold for 3 minutes.": "audio/voice/adult/6280645dc2e2.mp3", "Hold for 3 minutes. Breathe in for eight, hold for four, and out for ten.": "audio/voice/adult/54c831017498.mp3", "Hold for 4 and a half minutes.": "audio/voice/adult/afc4d887b87b.mp3", "Hold for 4 minutes.": "audio/voice/adult/7774653798b7.mp3", "Hold for 4 minutes. Breathe in for eight, hold for four, and out for ten.": "audio/voice/adult/22bcd4056d33.mp3", "Hold for 5 minutes.": "audio/voice/adult/b00a74eb3972.mp3", "Hold for 5 minutes. Breathe in for eight, hold for four, and out for ten.": "audio/voice/adult/aae274c22d4b.mp3", "Keep a soft belly — no low-back sag.": "audio/voice/adult/ef654fc031dc.mp3", "Keep the chest long — no slump.": "audio/voice/adult/252413db8493.mp3", "Knee in the corner, shin up the wall.": "audio/voice/adult/86440bc416bb.mp3", "Knees wide, big toes together.": "audio/voice/adult/17b23cc457cd.mp3", "Lean back slowly, palms flat.": "audio/voice/adult/3c7c0867c70e.mp3", "Leg straight-ish — bend the knee before the back rounds.": "audio/voice/adult/01ace350004a.mp3", "Let the crossed knee open.": "audio/voice/adult/d7fe6a13ec1b.mp3", "Let the front knee fall open a little.": "audio/voice/adult/b560e76751ab.mp3", "Let the legs go heavy.": "audio/voice/adult/261bb95ab513.mp3", "Let the low back sag only gently.": "audio/voice/adult/93bb561b6ce6.mp3", "Melt on every exhale.": "audio/voice/adult/0f025a14511d.mp3", "Next, Bound Angle. Get into position.": "audio/voice/adult/887712122a62.mp3", "Next, Couch Stretch, right knee back. Get into position.": "audio/voice/adult/3e2f9a36b7ab.mp3", "Next, Frog. Get into position.": "audio/voice/adult/4750ba5f1729.mp3", "Next, Half Saddle, right leg folded. Get into position.": "audio/voice/adult/4f6df172abae.mp3", "Next, Legs Up the Wall. Get into position.": "audio/voice/adult/cb1c93fe4575.mp3", "Next, Lizard, right foot forward. Get into position.": "audio/voice/adult/0650d93c154f.mp3", "Next, Low Dragon, right foot forward. Get into position.": "audio/voice/adult/1d6a6f352ae0.mp3", "Next, Pigeon, right leg forward. Get into position.": "audio/voice/adult/720c328af500.mp3", "Next, Puppy Dog. Get into position.": "audio/voice/adult/feb535402a00.mp3", "Next, Reclined Figure-4, right ankle crossed. Get into position.": "audio/voice/adult/43733fde1aa3.mp3", "Next, Sphinx. Get into position.": "audio/voice/adult/c36e7fc2c490.mp3", "Next, Strap Hamstring, right leg up. Get into position.": "audio/voice/adult/f4d85a3cea6b.mp3", "Next, Sumo Squat. Get into position.": "audio/voice/adult/604d860cc20e.mp3", "Next, Supine Twist, knees to the left. Get into position.": "audio/voice/adult/6bb93ddc177c.mp3", "Next, Thread the Needle, right arm under. Get into position.": "audio/voice/adult/883f9f133ae6.mp3", "Next, Twisted Cross, right arm out. Get into position.": "audio/voice/adult/462504537aa8.mp3", "Next, Wide-Knee Child's Pose. Get into position.": "audio/voice/adult/d740799f2043.mp3", "No folding — let gravity do it.": "audio/voice/adult/965832ef2f01.mp3", "Rest the head — let the shoulder open.": "audio/voice/adult/43cfea18da44.mp3", "Resuming.": "audio/voice/adult/67c1cdc1cba2.mp3", "Ribs down — don’t arch the low back.": "audio/voice/adult/51043e8ecbad.mp3", "Rock back only as far as feels good.": "audio/voice/adult/c101fa8abcab.mp3", "Shoulder and temple rest down.": "audio/voice/adult/619e13cbf2d1.mp3", "Sink the hips, back knee heavy.": "audio/voice/adult/c34d045148a1.mp3", "Sit tall against the wall.": "audio/voice/adult/70b74252ce2e.mp3", "Soles together, knees fall open.": "audio/voice/adult/09105911202b.mp3", "Squeeze the glute on the down leg.": "audio/voice/adult/119f04968f7f.mp3", "Squeeze the glutes to protect the low back.": "audio/voice/adult/23d566d284b7.mp3", "Stack the knees — a pillow under them is fine.": "audio/voice/adult/5f5812174c83.mp3", "Stay tall on your hands — no folding forward.": "audio/voice/adult/8421a738653c.mp3", "Stop where the knee is happy.": "audio/voice/adult/333a43dc08c5.mp3", "Strap around the ball of the foot.": "audio/voice/adult/a1d458f1104e.mp3", "Supported: elbows or a bolster under your back.": "audio/voice/adult/edb470895593.mp3", "Switch sides. Knees to the right. Get into position.": "audio/voice/adult/538934bcbdb9.mp3", "Switch sides. Left ankle crossed. Get into position.": "audio/voice/adult/275d6234e5be.mp3", "Switch sides. Left arm out. Get into position.": "audio/voice/adult/d1a937a68c50.mp3", "Switch sides. Left arm under. Get into position.": "audio/voice/adult/77a733311f87.mp3", "Switch sides. Left foot forward. Get into position.": "audio/voice/adult/bb494cbb5eae.mp3", "Switch sides. Left knee back. Get into position.": "audio/voice/adult/09827645bfea.mp3", "Switch sides. Left leg folded. Get into position.": "audio/voice/adult/dc9d7e2f4625.mp3", "Switch sides. Left leg forward. Get into position.": "audio/voice/adult/bafbe0c708e6.mp3", "Switch sides. Left leg up. Get into position.": "audio/voice/adult/7b3abcfc479d.mp3", "Ten seconds.": "audio/voice/adult/a81e2ce99ace.mp3", "That’s the session. Nice work tonight. One last slow breath in… hold… and let it all go.": "audio/voice/adult/37816c032c47.mp3", "Top hand presses to deepen the twist.": "audio/voice/adult/c98dfd95d449.mp3", "Voice on.": "audio/voice/adult/5038752a2339.mp3", "Ankles in line with the knees.": "audio/voice/adult/8cc988a6e725.mp3", "Come up a little if it’s too spicy.": "audio/voice/adult/fd9c0c27981c.mp3", "Elbows gently press the knees out.": "audio/voice/adult/b4987b224e22.mp3", "First up, Sumo Squat. Get into position.": "audio/voice/adult/cdc77565070e.mp3", "Hips over knees, chest sinks to the floor.": "audio/voice/adult/8b5cbead118b.mp3", "Next, Toe Squat. Get into position.": "audio/voice/adult/faed5e51b241.mp3", "Scoot the hips close to the wall.": "audio/voice/adult/d566c331734d.mp3", "Use the top foot to roll in slowly.": "audio/voice/adult/4da9998bd2e0.mp3", "Flip to backs of the hands halfway if you like.": "audio/voice/adult/b5a6360a5a21.mp3", "Next, Wrist Stretch. Get into position.": "audio/voice/adult/f3d060ebb3a9.mp3"}, "kids": {"Butterfly! Butterfly wings! Feet together, knees open, and flap your wings very slowly.": "audio/voice/kids/e0158588e008.mp3", "Candle! Be a candle! Legs up the wall and stay so still your flame does not flicker.": "audio/voice/kids/fc7f6a3b6fb2.mp3", "Couch Potato! Couch potato! Knee by the wall, foot up the wall, and sit up tall like a potato king.": "audio/voice/kids/ce7f606fd997.mp3", "Freeze like a statue! Hold it.": "audio/voice/kids/08a6a62e4e5c.mp3", "Freeze!": "audio/voice/kids/5dc0f6c14cc2.mp3", "Froggy! Froggy time! Knees wide, belly low, and give a big froggy croak.": "audio/voice/kids/1545341d4511.mp3", "Here we go!": "audio/voice/kids/3c6dcfc8f228.mp3", "Hold it!": "audio/voice/kids/ed9e41007e47.mp3", "Lion! Be a big lion resting in the sun. Chest proud, and let out a quiet roar.": "audio/voice/kids/075fc92ebe0e.mp3", "Ninja Toes! Ninja toes! Sit on your heels, toes tucked, and be a silent ninja.": "audio/voice/kids/14422ee3b2fb.mp3", "Noodle Twist! Wiggle into a noodle twist. Knees fall to one side, arms out wide like a noodle.": "audio/voice/kids/d643feda2560.mp3", "Number Four! Make a number four with your legs! Can you hold your four still?": "audio/voice/kids/3154260a13fa.mp3", "Other side! knees to the right.": "audio/voice/kids/49990c5a7c2b.mp3", "Other side! left ankle crossed.": "audio/voice/kids/4d687f6df6f6.mp3", "Other side! left arm out.": "audio/voice/kids/ff155a3728d3.mp3", "Other side! left arm under.": "audio/voice/kids/aa6f0b4234f1.mp3", "Other side! left foot forward.": "audio/voice/kids/122267385514.mp3", "Other side! left knee back.": "audio/voice/kids/c090ad458ed5.mp3", "Other side! left leg folded.": "audio/voice/kids/021dbdd43135.mp3", "Other side! left leg forward.": "audio/voice/kids/0016d9de85ec.mp3", "Other side! left leg up.": "audio/voice/kids/cfbe466a4495.mp3", "Paws Back! Paws back! Turn your hands around like a kitty and lean back slowly.": "audio/voice/kids/56588cd56e83.mp3", "Peek-a-Boo! Peek-a-boo! Slide your arm under like a secret tunnel and peek out the other side.": "audio/voice/kids/cccdaea1d9f7.mp3", "Pigeon on a Branch! Be a pigeon on a branch. Sit tall, puff your chest, and coo quietly.": "audio/voice/kids/2f6bd8e5be49.mp3", "Puppy Stretch! Puppy stretch! Tail up high, arms reach long, and give a tiny happy wag.": "audio/voice/kids/99e633012b23.mp3", "Rocket Leg! Rocket leg! Point one leg up to space and hold your rocket with the strap.": "audio/voice/kids/fa6718bd981b.mp3", "Saddle Up! Saddle up, cowboy! One leg tucked back, lean back on your elbows and look at the sky.": "audio/voice/kids/5a228446a001.mp3", "Sleepy Dragon! Be a sleepy dragon. Sink your tummy toward the floor and let your back knee rest.": "audio/voice/kids/6611d0c40005.mp3", "Sneaky Lizard! Sneaky lizard! Front foot wide, hands down low, and stay very, very still.": "audio/voice/kids/97e8c4cbf226.mp3", "Starfish Roll! Starfish roll! One arm out like a starfish arm, then roll gently onto it.": "audio/voice/kids/19f922289d7b.mp3", "Statue time!": "audio/voice/kids/a15871a579d2.mp3", "Sumo Wrestler! Sumo wrestler! Big wide squat, stomp your feet, and push your knees out.": "audio/voice/kids/8943c9903a2e.mp3", "Ten more seconds!": "audio/voice/kids/a4f32d291430.mp3", "Turtle Shell! Turtle shell! Tuck in under your shell and rest, nice and cozy.": "audio/voice/kids/72b24934bb99.mp3", "Voice on.": "audio/voice/kids/5038752a2339.mp3", "You are doing great. Stay still like a statue.": "audio/voice/kids/009983417160.mp3", "You did it! Every pose a star. Great job tonight, sweet dreams.": "audio/voice/kids/dbb708e878ab.mp3"}};
-const MUSIC = {"adult": {"src": "audio/music/grownup-pad-loop.mp3", "loop": 150.0}, "kids": {"src": "audio/music/kids-marimba-loop.mp3", "loop": 151.578957}};
+const VOICE = {"adult": {"Arm straight out, palm down.": "./audio/voice/adult/d6d39fda24a8.mp3", "Arms long, forehead or chin down.": "./audio/voice/adult/9b269425ab64.mp3", "Arms long, forehead rests.": "./audio/voice/adult/8746efb94a6c.mp3", "Arms out in a T, shoulders heavy.": "./audio/voice/adult/3c4ae6ff7c29.mp3", "Arms out, palms up.": "./audio/voice/adult/872f32e7c827.mp3", "Back flat on the floor, head down.": "./audio/voice/adult/69d5558263f5.mp3", "Back flat — pull the bottom knee in only if it stays flat.": "./audio/voice/adult/6e0fffc1127a.mp3", "Back off to a lower prop if it pinches.": "./audio/voice/adult/72f457ec188f.mp3", "Breathe into the ribs.": "./audio/voice/adult/cc82d3e391f9.mp3", "Chest up, spine long.": "./audio/voice/adult/4f8918b66f95.mp3", "Elbows under the shoulders.": "./audio/voice/adult/db03f08c2bff.mp3", "First up, Bound Angle. Get into position.": "./audio/voice/adult/14b10d35d20e.mp3", "First up, Couch Stretch, right knee back. Get into position.": "./audio/voice/adult/94db085139cf.mp3", "First up, Low Dragon, right foot forward. Get into position.": "./audio/voice/adult/aa93be913e99.mp3", "First up, Pigeon, right leg forward. Get into position.": "./audio/voice/adult/f8ecbd3708c3.mp3", "First up, Sphinx. Get into position.": "./audio/voice/adult/ce5c69e796c9.mp3", "First up, Toe Squat. Get into position.": "./audio/voice/adult/2ba6f8febb01.mp3", "First up, Wrist Stretch. Get into position.": "./audio/voice/adult/d0d05cb19657.mp3", "Flex the crossed foot.": "./audio/voice/adult/a5b03a43a285.mp3", "Forearms down, knees wide, shins parallel.": "./audio/voice/adult/c3c4f8f9877a.mp3", "Front foot outside the hands.": "./audio/voice/adult/2ddb83388c3b.mp3", "Front shin as parallel as your hips allow.": "./audio/voice/adult/0058a1a43008.mp3", "Hands down inside the front foot.": "./audio/voice/adult/ef67081f9eb5.mp3", "Hands on the thighs, chest tall.": "./audio/voice/adult/d593cdaa30be.mp3", "Hands or a block — keep the back flat.": "./audio/voice/adult/f584dfcd2fce.mp3", "Hips back toward the heels.": "./audio/voice/adult/453de66497b1.mp3", "Hips stacked over knees.": "./audio/voice/adult/9fdec4f661cf.mp3", "Hold for 1 and a half minutes.": "./audio/voice/adult/f486c304aacb.mp3", "Hold for 1 and a half minutes. Breathe in for eight, hold for four, and out for ten.": "./audio/voice/adult/46f9d0871787.mp3", "Hold for 1 minute.": "./audio/voice/adult/1da678e0a79f.mp3", "Hold for 1 minute. Breathe in for eight, hold for four, and out for ten.": "./audio/voice/adult/6043e5b240aa.mp3", "Hold for 2 and a half minutes.": "./audio/voice/adult/41091f280838.mp3", "Hold for 2 and a half minutes. Breathe in for eight, hold for four, and out for ten.": "./audio/voice/adult/5baa6118fff2.mp3", "Hold for 2 minutes.": "./audio/voice/adult/3bdafe199331.mp3", "Hold for 2 minutes. Breathe in for eight, hold for four, and out for ten.": "./audio/voice/adult/6c92c074ad15.mp3", "Hold for 3 and a half minutes.": "./audio/voice/adult/ada0ca9128d7.mp3", "Hold for 3 minutes.": "./audio/voice/adult/6280645dc2e2.mp3", "Hold for 3 minutes. Breathe in for eight, hold for four, and out for ten.": "./audio/voice/adult/54c831017498.mp3", "Hold for 4 and a half minutes.": "./audio/voice/adult/afc4d887b87b.mp3", "Hold for 4 minutes.": "./audio/voice/adult/7774653798b7.mp3", "Hold for 4 minutes. Breathe in for eight, hold for four, and out for ten.": "./audio/voice/adult/22bcd4056d33.mp3", "Hold for 5 minutes.": "./audio/voice/adult/b00a74eb3972.mp3", "Hold for 5 minutes. Breathe in for eight, hold for four, and out for ten.": "./audio/voice/adult/aae274c22d4b.mp3", "Keep a soft belly — no low-back sag.": "./audio/voice/adult/ef654fc031dc.mp3", "Keep the chest long — no slump.": "./audio/voice/adult/252413db8493.mp3", "Knee in the corner, shin up the wall.": "./audio/voice/adult/86440bc416bb.mp3", "Knees wide, big toes together.": "./audio/voice/adult/17b23cc457cd.mp3", "Lean back slowly, palms flat.": "./audio/voice/adult/3c7c0867c70e.mp3", "Leg straight-ish — bend the knee before the back rounds.": "./audio/voice/adult/01ace350004a.mp3", "Let the crossed knee open.": "./audio/voice/adult/d7fe6a13ec1b.mp3", "Let the front knee fall open a little.": "./audio/voice/adult/b560e76751ab.mp3", "Let the legs go heavy.": "./audio/voice/adult/261bb95ab513.mp3", "Let the low back sag only gently.": "./audio/voice/adult/93bb561b6ce6.mp3", "Melt on every exhale.": "./audio/voice/adult/0f025a14511d.mp3", "Next, Bound Angle. Get into position.": "./audio/voice/adult/887712122a62.mp3", "Next, Couch Stretch, right knee back. Get into position.": "./audio/voice/adult/3e2f9a36b7ab.mp3", "Next, Frog. Get into position.": "./audio/voice/adult/4750ba5f1729.mp3", "Next, Half Saddle, right leg folded. Get into position.": "./audio/voice/adult/4f6df172abae.mp3", "Next, Legs Up the Wall. Get into position.": "./audio/voice/adult/cb1c93fe4575.mp3", "Next, Lizard, right foot forward. Get into position.": "./audio/voice/adult/0650d93c154f.mp3", "Next, Low Dragon, right foot forward. Get into position.": "./audio/voice/adult/1d6a6f352ae0.mp3", "Next, Pigeon, right leg forward. Get into position.": "./audio/voice/adult/720c328af500.mp3", "Next, Puppy Dog. Get into position.": "./audio/voice/adult/feb535402a00.mp3", "Next, Reclined Figure-4, right ankle crossed. Get into position.": "./audio/voice/adult/43733fde1aa3.mp3", "Next, Sphinx. Get into position.": "./audio/voice/adult/c36e7fc2c490.mp3", "Next, Strap Hamstring, right leg up. Get into position.": "./audio/voice/adult/f4d85a3cea6b.mp3", "Next, Sumo Squat. Get into position.": "./audio/voice/adult/604d860cc20e.mp3", "Next, Supine Twist, knees to the left. Get into position.": "./audio/voice/adult/6bb93ddc177c.mp3", "Next, Thread the Needle, right arm under. Get into position.": "./audio/voice/adult/883f9f133ae6.mp3", "Next, Twisted Cross, right arm out. Get into position.": "./audio/voice/adult/462504537aa8.mp3", "Next, Wide-Knee Child's Pose. Get into position.": "./audio/voice/adult/d740799f2043.mp3", "No folding — let gravity do it.": "./audio/voice/adult/965832ef2f01.mp3", "Rest the head — let the shoulder open.": "./audio/voice/adult/43cfea18da44.mp3", "Resuming.": "./audio/voice/adult/67c1cdc1cba2.mp3", "Ribs down — don’t arch the low back.": "./audio/voice/adult/51043e8ecbad.mp3", "Rock back only as far as feels good.": "./audio/voice/adult/c101fa8abcab.mp3", "Shoulder and temple rest down.": "./audio/voice/adult/619e13cbf2d1.mp3", "Sink the hips, back knee heavy.": "./audio/voice/adult/c34d045148a1.mp3", "Sit tall against the wall.": "./audio/voice/adult/70b74252ce2e.mp3", "Soles together, knees fall open.": "./audio/voice/adult/09105911202b.mp3", "Squeeze the glute on the down leg.": "./audio/voice/adult/119f04968f7f.mp3", "Squeeze the glutes to protect the low back.": "./audio/voice/adult/23d566d284b7.mp3", "Stack the knees — a pillow under them is fine.": "./audio/voice/adult/5f5812174c83.mp3", "Stay tall on your hands — no folding forward.": "./audio/voice/adult/8421a738653c.mp3", "Stop where the knee is happy.": "./audio/voice/adult/333a43dc08c5.mp3", "Strap around the ball of the foot.": "./audio/voice/adult/a1d458f1104e.mp3", "Supported: elbows or a bolster under your back.": "./audio/voice/adult/edb470895593.mp3", "Switch sides. Knees to the right. Get into position.": "./audio/voice/adult/538934bcbdb9.mp3", "Switch sides. Left ankle crossed. Get into position.": "./audio/voice/adult/275d6234e5be.mp3", "Switch sides. Left arm out. Get into position.": "./audio/voice/adult/d1a937a68c50.mp3", "Switch sides. Left arm under. Get into position.": "./audio/voice/adult/77a733311f87.mp3", "Switch sides. Left foot forward. Get into position.": "./audio/voice/adult/bb494cbb5eae.mp3", "Switch sides. Left knee back. Get into position.": "./audio/voice/adult/09827645bfea.mp3", "Switch sides. Left leg folded. Get into position.": "./audio/voice/adult/dc9d7e2f4625.mp3", "Switch sides. Left leg forward. Get into position.": "./audio/voice/adult/bafbe0c708e6.mp3", "Switch sides. Left leg up. Get into position.": "./audio/voice/adult/7b3abcfc479d.mp3", "Ten seconds.": "./audio/voice/adult/a81e2ce99ace.mp3", "That’s the session. Nice work tonight. One last slow breath in… hold… and let it all go.": "./audio/voice/adult/37816c032c47.mp3", "Top hand presses to deepen the twist.": "./audio/voice/adult/c98dfd95d449.mp3", "Voice on.": "./audio/voice/adult/5038752a2339.mp3", "Ankles in line with the knees.": "./audio/voice/adult/8cc988a6e725.mp3", "Come up a little if it’s too spicy.": "./audio/voice/adult/fd9c0c27981c.mp3", "Elbows gently press the knees out.": "./audio/voice/adult/b4987b224e22.mp3", "First up, Sumo Squat. Get into position.": "./audio/voice/adult/cdc77565070e.mp3", "Hips over knees, chest sinks to the floor.": "./audio/voice/adult/8b5cbead118b.mp3", "Next, Toe Squat. Get into position.": "./audio/voice/adult/faed5e51b241.mp3", "Scoot the hips close to the wall.": "./audio/voice/adult/d566c331734d.mp3", "Use the top foot to roll in slowly.": "./audio/voice/adult/4da9998bd2e0.mp3", "Flip to backs of the hands halfway if you like.": "./audio/voice/adult/b5a6360a5a21.mp3", "Next, Wrist Stretch. Get into position.": "./audio/voice/adult/f3d060ebb3a9.mp3"}, "kids": {"Butterfly! Butterfly wings! Feet together, knees open, and flap your wings very slowly.": "./audio/voice/kids/e0158588e008.mp3", "Candle! Be a candle! Legs up the wall and stay so still your flame does not flicker.": "./audio/voice/kids/fc7f6a3b6fb2.mp3", "Couch Potato! Couch potato! Knee by the wall, foot up the wall, and sit up tall like a potato king.": "./audio/voice/kids/ce7f606fd997.mp3", "Freeze like a statue! Hold it.": "./audio/voice/kids/08a6a62e4e5c.mp3", "Freeze!": "./audio/voice/kids/5dc0f6c14cc2.mp3", "Froggy! Froggy time! Knees wide, belly low, and give a big froggy croak.": "./audio/voice/kids/1545341d4511.mp3", "Here we go!": "./audio/voice/kids/3c6dcfc8f228.mp3", "Hold it!": "./audio/voice/kids/ed9e41007e47.mp3", "Lion! Be a big lion resting in the sun. Chest proud, and let out a quiet roar.": "./audio/voice/kids/075fc92ebe0e.mp3", "Ninja Toes! Ninja toes! Sit on your heels, toes tucked, and be a silent ninja.": "./audio/voice/kids/14422ee3b2fb.mp3", "Noodle Twist! Wiggle into a noodle twist. Knees fall to one side, arms out wide like a noodle.": "./audio/voice/kids/d643feda2560.mp3", "Number Four! Make a number four with your legs! Can you hold your four still?": "./audio/voice/kids/3154260a13fa.mp3", "Other side! knees to the right.": "./audio/voice/kids/49990c5a7c2b.mp3", "Other side! left ankle crossed.": "./audio/voice/kids/4d687f6df6f6.mp3", "Other side! left arm out.": "./audio/voice/kids/ff155a3728d3.mp3", "Other side! left arm under.": "./audio/voice/kids/aa6f0b4234f1.mp3", "Other side! left foot forward.": "./audio/voice/kids/122267385514.mp3", "Other side! left knee back.": "./audio/voice/kids/c090ad458ed5.mp3", "Other side! left leg folded.": "./audio/voice/kids/021dbdd43135.mp3", "Other side! left leg forward.": "./audio/voice/kids/0016d9de85ec.mp3", "Other side! left leg up.": "./audio/voice/kids/cfbe466a4495.mp3", "Paws Back! Paws back! Turn your hands around like a kitty and lean back slowly.": "./audio/voice/kids/56588cd56e83.mp3", "Peek-a-Boo! Peek-a-boo! Slide your arm under like a secret tunnel and peek out the other side.": "./audio/voice/kids/cccdaea1d9f7.mp3", "Pigeon on a Branch! Be a pigeon on a branch. Sit tall, puff your chest, and coo quietly.": "./audio/voice/kids/2f6bd8e5be49.mp3", "Puppy Stretch! Puppy stretch! Tail up high, arms reach long, and give a tiny happy wag.": "./audio/voice/kids/99e633012b23.mp3", "Rocket Leg! Rocket leg! Point one leg up to space and hold your rocket with the strap.": "./audio/voice/kids/fa6718bd981b.mp3", "Saddle Up! Saddle up, cowboy! One leg tucked back, lean back on your elbows and look at the sky.": "./audio/voice/kids/5a228446a001.mp3", "Sleepy Dragon! Be a sleepy dragon. Sink your tummy toward the floor and let your back knee rest.": "./audio/voice/kids/6611d0c40005.mp3", "Sneaky Lizard! Sneaky lizard! Front foot wide, hands down low, and stay very, very still.": "./audio/voice/kids/97e8c4cbf226.mp3", "Starfish Roll! Starfish roll! One arm out like a starfish arm, then roll gently onto it.": "./audio/voice/kids/19f922289d7b.mp3", "Statue time!": "./audio/voice/kids/a15871a579d2.mp3", "Sumo Wrestler! Sumo wrestler! Big wide squat, stomp your feet, and push your knees out.": "./audio/voice/kids/8943c9903a2e.mp3", "Ten more seconds!": "./audio/voice/kids/a4f32d291430.mp3", "Turtle Shell! Turtle shell! Tuck in under your shell and rest, nice and cozy.": "./audio/voice/kids/72b24934bb99.mp3", "Voice on.": "./audio/voice/kids/5038752a2339.mp3", "You are doing great. Stay still like a statue.": "./audio/voice/kids/009983417160.mp3", "You did it! Every pose a star. Great job tonight, sweet dreams.": "./audio/voice/kids/dbb708e878ab.mp3"}};
+const MUSIC = {"adult": {"src": "./audio/music/grownup-pad-loop.mp3", "loop": 150.0}, "kids": {"src": "./audio/music/kids-marimba-loop.mp3", "loop": 151.578957}};
 /* Swole · Daily ROM — parametric 3D wooden-mannequin renderer (SVG)  v3
  * Pose: absolute 3D direction per segment in world frame [forward, up, right].
  *   pelvis/chest/neck/head = spine directions; pelvisRight/chestRight = the body's right-hand vector (lets the torso lie, roll, twist).
@@ -1696,7 +1902,7 @@ const QUOTES = [
         kids ? { glowColor: '#FFD23F', matFill: '#34449E' } : { glowColor: '#AEB6C2', matFill: '#2C333D' }));  // toned-down Volt: neutral fallback mat/glow
       // Illustrated pose image (img/<mode>/<pose>.webp) on top of the mannequin; the mannequin shows if the image is missing or fails.
       const mode = kids ? 'kids' : 'adult', lst = (typeof POSE_IMG !== 'undefined' && POSE_IMG[mode]) || [];
-      if (lst.indexOf(p) >= 0) figCache[k] = `<div class="pimg ${kids ? 'k' : 'a'}${mirror ? ' mir' : ''}"><img src="img/${mode}/${p}.webp" alt="" onerror="var d=this.parentNode;d.removeChild(this);d.className+=' off'">${figCache[k]}</div>`; }
+      if (lst.indexOf(p) >= 0) figCache[k] = `<div class="pimg ${kids ? 'k' : 'a'}${mirror ? ' mir' : ''}"><img src="./img/${mode}/${p}.webp" alt="" onerror="var d=this.parentNode;d.removeChild(this);d.className+=' off'">${figCache[k]}</div>`; }
     return figCache[k];
   }
   const swap = j => j.replace(/^right/, '#').replace(/^left/, 'right').replace(/^#/, 'left');
@@ -1746,7 +1952,7 @@ const QUOTES = [
   }
   function syncSpineMarks() {
     document.querySelectorAll('img.spine-mark').forEach(el => {
-      const src = 'img/brand/spine-delicate-bone.svg';
+      const src = './img/brand/spine-delicate-bone.svg';
       if (el.getAttribute('src') !== src) el.setAttribute('src', src);
     });
   }
@@ -1873,16 +2079,20 @@ const QUOTES = [
   let cur = null;
   function show(id, push) {
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+    const landingOn = id === 'landing';
     const menuOn = id === 'home';
+    const landing = $('landing'); if (landing) landing.classList.toggle('on', landingOn);
     const menu = $('menu'); if (menu) menu.classList.toggle('on', menuOn);
+    document.body.classList.toggle('landing-on', landingOn);
     document.body.classList.toggle('menu-on', menuOn);
     if (id !== 'player' && id !== 'finish') stage.classList.remove('kidsui');
     if (push && !SHOT) try { history.pushState({ s: id }, ''); } catch (e) { }
-    cur = id; const f = { home: 'mStartM', browse: 'bGrid', player: 'cPause', finish: 'fHome' }[id];
+    cur = id; const f = { home: 'mStartM', browse: 'bGrid', player: 'cPause', finish: 'fHome', landing: 'lStart' }[id];
     fit(true);
     requestAnimationFrame(() => syncSpineMarks());
     setTimeout(() => {
       if (SHOT) return;
+      if (id === 'landing') { const vis = $('lStart'); if (vis) vis.focus(); return; }
       if (id === 'home') {
         const vis = document.body.classList.contains('vp-tv') ? $('mStartT') : document.body.classList.contains('vp-desk') ? $('mStartD') : $('mStartM');
         if (vis) vis.focus();
@@ -1891,9 +2101,16 @@ const QUOTES = [
       let el = $(f); if (el && id === 'browse') el = el.querySelector('.sel') || el.querySelector('.today') || el.firstElementChild; if (el) el.focus();
     }, 30);
   }
-  window.addEventListener('popstate', () => { if ($('modal').classList.contains('on')) { closeModal(); history.pushState({}, ''); return; }
-    if (cur === 'player') { history.pushState({}, ''); askEnd(); } else if (cur !== 'home') { stopPlayer(); renderHome(); show('home'); } });
-  function focusables() { const scope = $('modal').classList.contains('on') ? $('modal') : document.querySelector('.screen.on'); return scope ? [...scope.querySelectorAll('[data-f]')].filter(e => e.offsetParent !== null) : []; }
+  window.addEventListener('popstate', () => { if ($('lModal') && $('lModal').classList.contains('on')) { closeLandingModal(); history.pushState({}, ''); return; }
+    if ($('modal').classList.contains('on')) { closeModal(); history.pushState({}, ''); return; }
+    if (cur === 'player') { history.pushState({}, ''); askEnd(); } else if (cur === 'landing') { if (enteredTendro()) show('home'); } else if (cur !== 'home') { stopPlayer(); renderHome(); show('home'); } });
+  function focusables() {
+    if ($('lModal') && $('lModal').classList.contains('on')) return [...$('lModal').querySelectorAll('[data-f]')].filter(e => e.offsetParent !== null);
+    if ($('modal').classList.contains('on')) return [...$('modal').querySelectorAll('[data-f]')].filter(e => e.offsetParent !== null);
+    if (document.body.classList.contains('landing-on') && $('landing')) return [...$('landing').querySelectorAll('[data-f]')].filter(e => e.offsetParent !== null);
+    if (document.body.classList.contains('menu-on') && $('menu')) return [...$('menu').querySelectorAll('[data-f]')].filter(e => e.offsetParent !== null);
+    const scope = document.querySelector('.screen.on'); return scope ? [...scope.querySelectorAll('[data-f]')].filter(e => e.offsetParent !== null) : [];
+  }
   function move(dir) {
     const els = focusables(); if (!els.length) return; const a = document.activeElement;
     if (!els.includes(a)) { els[0].focus(); return; }
@@ -1925,7 +2142,7 @@ const QUOTES = [
   const countOf = cat => cat === 'all' ? CATALOG.length : cat === 'rotation' ? 14 : keysFor(cat).length;
   function poseSrc(p) {
     const mode = st.kids ? 'kids' : 'adult', lst = (typeof POSE_IMG !== 'undefined' && POSE_IMG[mode]) || [];
-    return 'img/' + (lst.indexOf(p) >= 0 ? mode : 'adult') + '/' + p + '.webp';
+    return './img/' + (lst.indexOf(p) >= 0 ? mode : 'adult') + '/' + p + '.webp';
   }
   function coverPose(r) { return (r.poses[0] && r.poses[0][0]) || 'sumo'; }
   function durOf(key, full) { return mins(totalSec(buildSteps(key, full, !!st.kids))); }
@@ -1969,7 +2186,7 @@ const QUOTES = [
   function syncViewport() {
     const v = viewport(), w = v.w;
     const pad = document.body.classList.contains('has-gamepad');
-    const tv = w >= 1280 || (pad && w >= 960);
+    const tv = w >= 1600 || (pad && w >= 1280);
     document.body.classList.toggle('vp-tv', tv);
     document.body.classList.toggle('vp-desk', !tv && w >= 960);
     document.body.classList.toggle('vp-mobile', !tv && w < 960);
@@ -2136,7 +2353,7 @@ const QUOTES = [
     if (typeof renderMenu === 'function') renderMenu();
   }
   function miniImgs(r) { const mode = st.kids ? 'kids' : 'adult', lst = (typeof POSE_IMG !== 'undefined' && POSE_IMG[mode]) || [];
-    return r.poses.filter(([p]) => lst.indexOf(p) >= 0).slice(0, 4).map(([p]) => `<img src="img/${mode}/${p}.webp" alt="" onerror="this.parentNode.removeChild(this)">`).join(''); }
+    return r.poses.filter(([p]) => lst.indexOf(p) >= 0).slice(0, 4).map(([p]) => `<img src="./img/${mode}/${p}.webp" alt="" onerror="this.parentNode.removeChild(this)">`).join(''); }
   // 14-day grid in rotation order: row 1 = Week 1 Mon..Sun, row 2 = Week 2 Mon..Sun
   function renderBrowse() {
     const d = today(), ti = dayIndex(d), set = new Set(st.days);
@@ -2345,6 +2562,7 @@ const QUOTES = [
   if ($('bAdult')) $('bAdult').onclick = () => { st.kids = false; save(); renderHome(); };
   if ($('bKids')) $('bKids').onclick = () => { st.kids = true; save(); renderHome(); };
   if ($('mKids')) $('mKids').onclick = () => { st.kids = !st.kids; save(); renderHome(); };
+  if ($('mAbout')) $('mAbout').onclick = () => showLanding(true);
   if ($('bVoice')) $('bVoice').onclick = () => { st.voice = !st.voice; save(); renderHome(); if (st.voice) { unlockAudio(); say('Voice on.'); } };
   if ($('bStart')) $('bStart').onclick = () => startSession(selKey(), st.full, st.kids);
   if ($('bDayPrev')) $('bDayPrev').onclick = () => stepDay(-1, true);
@@ -2362,9 +2580,11 @@ const QUOTES = [
   $('fHome').onclick = () => { stopMusic(1); stopVoice(); selOff = 0; renderHome(); show('home'); };
   $('fAgain').onclick = () => { const l = P.last; if (l) startSession(l.key, l.full, l.kids); };
   function back() {
+    if ($('lModal') && $('lModal').classList.contains('on')) return closeLandingModal();
     if ($('modal').classList.contains('on')) return endNow();
     if (cur === 'player') return askEnd();
     if (cur === 'browse' || cur === 'finish') { renderHome(); show('home'); return; }
+    if (cur === 'landing' && enteredTendro()) { show('home'); return; }
     if (cur === 'home') goToday();
   }
   function act(a) {
@@ -2474,9 +2694,55 @@ const QUOTES = [
   // first touch/click unlocks audio
   ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { once: true, passive: true }));
 
+  // ---------- landing ----------
+  const ENTERED = 'tendro_entered';
+  function enteredTendro() { try { return localStorage.getItem(ENTERED) === '1'; } catch (e) { return false; } }
+  function markEntered() { try { localStorage.setItem(ENTERED, '1'); } catch (e) { } }
+  function wantsLanding() {
+    if (SHOT) return false;
+    if (Q.get('landing') === '1' || location.hash === '#about') return true;
+    return !enteredTendro();
+  }
+  function closeLandingModal() { const m = $('lModal'); if (m) m.classList.remove('on'); }
+  function openLandingModal(kind) {
+    const m = $('lModal'); if (!m) return;
+    $('lModalT').textContent = kind === 'terms' ? 'Disclaimer / Terms' : 'Privacy';
+    $('lModalP').textContent = kind === 'terms'
+      ? 'General mobility and recovery guidance, not medical advice — consult a qualified clinician for injury or pain.'
+      : 'No accounts, no tracking cookies; your streak and preferences stay on your device.';
+    m.classList.add('on');
+    $('lModalX').focus();
+  }
+  function enterTendro(cat) {
+    markEntered();
+    closeLandingModal();
+    if (location.hash === '#about') try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    if (cat) setCat(cat); else setCat('all');
+    show('home');
+  }
+  function showLanding(push) {
+    closeLandingModal();
+    show('landing', push);
+  }
+  function bindLanding() {
+    if ($('lStart')) $('lStart').onclick = () => enterTendro('all');
+    if ($('lOpen')) $('lOpen').onclick = () => enterTendro('all');
+    if ($('lExplore')) $('lExplore').onclick = () => { const el = $('lPillars'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    document.querySelectorAll('#landing .l-pillar').forEach(b => b.onclick = () => enterTendro(b.dataset.cat));
+    if ($('lPrivacy')) $('lPrivacy').onclick = () => openLandingModal('privacy');
+    if ($('lTerms')) $('lTerms').onclick = () => openLandingModal('terms');
+    if ($('lModalX')) $('lModalX').onclick = closeLandingModal;
+    if ($('lModal')) $('lModal').onclick = e => { if (e.target === $('lModal')) closeLandingModal(); };
+  }
+  bindLanding();
+  window.addEventListener('hashchange', () => { if (location.hash === '#about') showLanding(false); });
+
   // ---------- boot ----------
   fit(); renderHome();
-  if (!SHOT) { try { history.replaceState({ s: 'home' }, ''); } catch (e) { } show('home'); }
+  if (!SHOT) {
+    try { history.replaceState({ s: wantsLanding() ? 'landing' : 'home' }, ''); } catch (e) { }
+    if (wantsLanding()) show('landing'); else show('home');
+  }
   else {
     if (Q.get('kids')) st.kids = true; if (Q.get('short')) st.full = false; st.voice = true; if (Q.get('off')) selOff = normOff(+Q.get('off'));
     renderHome();
