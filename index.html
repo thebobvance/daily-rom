@@ -130,7 +130,7 @@ body.has-gamepad .g{display:inline-flex}
 .art .fig{position:absolute;inset:0}.art .fig svg{width:100%;height:100%}
 .art .side{position:absolute;left:34px;top:30px;font-family:'Manrope',sans-serif;font-weight:700;font-size:24px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);z-index:1}
 .art .side b{color:var(--text);font-weight:700}
-.art .ready{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-family:'Manrope',sans-serif;font-weight:700;font-size:34px;letter-spacing:6px;text-transform:uppercase;color:#0B0C0E;background:var(--acc2);padding:8px 28px;border-radius:12px;display:none;white-space:nowrap}
+.art .ready{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-family:'Manrope',sans-serif;font-weight:700;font-size:34px;letter-spacing:6px;text-transform:uppercase;color:#F6F1E8;background:linear-gradient(180deg,rgba(255,138,43,.14),rgba(255,138,43,.10)),rgba(11,13,16,.65);border:1px solid rgba(255,152,67,.30);box-shadow:0 10px 28px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:8px 28px;border-radius:12px;display:none;white-space:nowrap;text-shadow:0 1px 12px rgba(11,13,16,.7)}
 .prep .art .ready{display:block}
 .right{display:flex;flex-direction:column;min-height:0;min-width:0}
 .name{font-family:'Syne',sans-serif;font-weight:700;font-size:150px;line-height:.95;letter-spacing:.06em;text-transform:uppercase;max-width:100%;overflow-wrap:normal;word-break:normal}
@@ -529,7 +529,10 @@ body.pad-on .dtoday{padding:0 20px 0 8px}
 #stage.phone #player:not(.kids) .cue{font-size:15px;line-height:1.3}
 #stage.phone #player:not(.kids) .bot{flex-direction:column;align-items:stretch;justify-content:flex-end;flex-wrap:nowrap;gap:10px;margin-top:auto;padding-top:12px;border-top:0}
 #stage.phone #player:not(.kids) .hints{display:flex;flex-wrap:nowrap;gap:6px;width:100%}
-#stage.phone #player:not(.kids) button.h{flex:1;justify-content:center;border-radius:999px;padding:9px 4px;font-size:12px;font-weight:600;background:#14171C;border:1px solid rgba(255,255,255,.08);color:#C3C9D3}
+#stage.phone #player:not(.kids) button.h{flex:1;justify-content:center;border-radius:999px;padding:9px 4px;font-size:12px;font-weight:600;background:#14171C;border:1px solid rgba(255,255,255,.08);color:#C3C9D3;white-space:nowrap;min-width:0}
+#stage.phone.portrait #player:not(.kids) .hints{gap:5px}
+#stage.phone.portrait #player:not(.kids) button.h{font-size:11.5px;padding:9px 3px}
+#stage.phone.portrait #player:not(.kids) #cMute{flex:1.55;font-size:10.5px;letter-spacing:-.03em;padding-left:4px;padding-right:4px}
 #stage.phone #player:not(.kids) #cPause,#stage.phone #player:not(.kids) #cPause:focus{background:#F4F5F7 !important;color:#0B0C0E !important;border-color:#F4F5F7 !important;font-weight:700}
 #stage.phone #player:not(.kids) .next{display:flex;align-items:center;gap:10px;white-space:nowrap;min-width:0;max-width:100%}
 #stage.phone #player:not(.kids) .next .k{font-size:9.5px;letter-spacing:.2em;flex:none}
@@ -1306,8 +1309,8 @@ body.vp-tv .l-card p{font-size:16px}
       <button data-f class="h" id="cPause"><span class="g a">A</span><span id="cPauseT">Pause</span></button>
       <button data-f class="h" id="cBack"><span class="g bb">B</span>Back</button>
       <button data-f class="h" id="cPrev"><span class="g rb">LB</span>Prev</button>
-      <button data-f class="h" id="cSkip"><span class="g rb">RB</span>Skip</button>
-      <button data-f class="h" id="cMute"><span class="g x">X</span><span id="cMuteT">Mute</span></button>
+      <button data-f class="h" id="cSkip"><span class="g rb">RB</span>Next</button>
+      <button data-f class="h" id="cMute"><span class="g x">X</span><span id="cMuteT">Mute Voice</span></button>
     </div>
     <div class="next"><span class="k">Up next</span><span class="v" id="pNext"></span></div>
   </footer>
@@ -1989,7 +1992,9 @@ const QUOTES = [
   // pre-rendered voice (VOICE manifest) with speechSynthesis fallback
   const VOICE_M = (typeof VOICE !== 'undefined' && VOICE) || {}, MUSIC_M = (typeof MUSIC !== 'undefined' && MUSIC) || {};
   let vEl = null, vQ = [], synthBusy = false;
+  const VOICE_VOL = 0.75;
   function voiceKids() { return P.steps ? P.kids : (cur === 'finish' ? finKids : st.kids); }
+  function voiceBusy() { return !!(vEl || synthBusy || vQ.length); }
   function stopVoice() {
     vQ = []; const a = vEl; vEl = null;
     if (a) { try { a.onended = a.onerror = null; a.pause(); } catch (e) { } }
@@ -2008,7 +2013,7 @@ const QUOTES = [
     const src = (VOICE_M[kids ? 'kids' : 'adult'] || {})[text];
     if (src && window.Audio) {
       try {
-        const a = new Audio(src); vEl = a; a.volume = 1; duck(true);
+        const a = new Audio(src); vEl = a; a.volume = VOICE_VOL; duck(true);
         const fail = () => { if (vEl === a) { vEl = null; synthSay(text, kids); } };
         a.onended = () => { if (vEl === a) { vEl = null; nextVoice(); } };
         a.onerror = fail;
@@ -2022,21 +2027,28 @@ const QUOTES = [
     if (!synth) { nextVoice(); return; }
     try {
       const u = new SpeechSynthesisUtterance(text); if (voice) u.voice = voice; u.lang = voice ? voice.lang : 'en-US';
-      u.rate = kids ? 0.95 : 0.88; u.pitch = kids ? 1.1 : 0.95; u.volume = 1;
+      u.rate = kids ? 0.95 : 0.88; u.pitch = kids ? 1.1 : 0.95; u.volume = VOICE_VOL;
       u.onend = u.onerror = () => { if (u._done) return; u._done = 1; synthBusy = false; nextVoice(); };
       synthBusy = true; duck(true); synth.speak(u);
     } catch (e) { synthBusy = false; duck(false); }
   }
-  // background music: seamless loop, fades, ducks ~12 dB under the voice
-  const MLEV = { off: 0, low: 0.15, med: 0.3 }, MORDER = ['off', 'low', 'med'], MNAME = { off: 'Off', low: 'Low', med: 'Med' };
+  // background music: seamless loop, fades, ducks under the voice
+  const MLEV = { off: 0, low: 0.18, med: 0.38 }, MORDER = ['off', 'low', 'med'], MNAME = { off: 'Off', low: 'Low', med: 'Med' };
+  const DUCK_FLOOR = 0.28, DUCK_DOWN = 0.38, DUCK_UP = 0.7, UNDUCK_WAIT = 200;
   if (!(st.music in MLEV)) st.music = 'med';
-  let mus = null, duckOn = false;
-  function musTarget(M) { return M.paused || M.dead ? 0 : MLEV[st.music] * (duckOn ? 0.25 : 1); }
+  let mus = null, duckOn = false, unduckT = 0;
+  function musTarget(M) { return M.paused || M.dead ? 0 : MLEV[st.music] * (duckOn ? DUCK_FLOOR : 1); }
   function elFade(M, to, sec) {
-    if (M.iv) clearInterval(M.iv);
+    if (M.raf) { cancelAnimationFrame(M.raf); M.raf = null; }
+    if (M.iv) { clearInterval(M.iv); M.iv = null; }
     const from = M.el.volume, t0 = performance.now(), d = Math.max(0.05, sec) * 1000;
-    M.iv = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / d); try { M.el.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch (e) { }
-      if (k >= 1) { clearInterval(M.iv); M.iv = null; if (M.dead) { try { M.el.pause(); } catch (e) { } } } }, 50);
+    const step = now => {
+      const k = Math.min(1, (now - t0) / d);
+      try { M.el.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch (e) { }
+      if (k < 1) M.raf = requestAnimationFrame(step);
+      else { M.raf = null; if (M.dead) { try { M.el.pause(); } catch (e) { } } }
+    };
+    M.raf = requestAnimationFrame(step);
   }
   function rampMusic(sec, M) {
     M = M || mus; if (!M) return; const v = musTarget(M);
@@ -2045,7 +2057,20 @@ const QUOTES = [
       else if (M.el) elFade(M, v, sec);
     } catch (e) { }
   }
-  function duck(on) { if (duckOn === on) return; duckOn = on; rampMusic(on ? 0.25 : 0.9); }
+  function duck(on) {
+    if (on) {
+      if (unduckT) { clearTimeout(unduckT); unduckT = 0; }
+      if (duckOn) return;
+      duckOn = true; rampMusic(DUCK_DOWN);
+      return;
+    }
+    if (unduckT) clearTimeout(unduckT);
+    unduckT = setTimeout(() => {
+      unduckT = 0;
+      if (voiceBusy() || !duckOn) return;
+      duckOn = false; rampMusic(DUCK_UP);
+    }, UNDUCK_WAIT);
+  }
   function startMusic(kids) {
     stopMusic(0.4);
     const m = MUSIC_M[kids ? 'kids' : 'adult']; if (!m || SHOT) return;
@@ -2460,7 +2485,7 @@ const QUOTES = [
     if ($('pTimeA')) $('pTimeA').textContent = shown;
     if ($('pBar')) $('pBar').style.width = `${((1 - f) * 100).toFixed(2)}%`;
   }
-  function drawPaused() { $('player').classList.toggle('paused', P.paused); $('cPauseT').textContent = P.paused ? 'Resume' : 'Pause'; $('cMuteT').textContent = st.voice ? 'Mute' : 'Unmute'; const v = $('pFig') && $('pFig').querySelector('video'); if (v) { if (P.paused) v.pause(); else v.play().catch(() => {}); } }
+  function drawPaused() { $('player').classList.toggle('paused', P.paused); $('cPauseT').textContent = P.paused ? 'Resume' : 'Pause'; $('cMuteT').textContent = st.voice ? 'Mute Voice' : 'Unmute Voice'; const v = $('pFig') && $('pFig').querySelector('video'); if (v) { if (P.paused) v.pause(); else v.play().catch(() => {}); } }
   function breathAt(t) { // t seconds into cycle -> [scale, phase]
     t = ((t % CYCLE) + CYCLE) % CYCLE; const e = x => 0.5 - 0.5 * Math.cos(Math.PI * x);
     if (t < 8) return [0.45 + 0.88 * e(t / 8), 0, 8 - t]; if (t < 12) return [1.33, 1, 12 - t]; return [1.33 - 0.88 * e((t - 12) / 10), 2, CYCLE - t];
