@@ -997,8 +997,7 @@ body.landing-on #menu{display:none!important}
 .l-wm{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-size:22px;line-height:1}
 .l-open{height:40px;padding:0 16px;border-radius:12px;border:1px solid #2A313C;background:var(--panel);color:var(--text);font-weight:700;font-size:13px;cursor:pointer}
 .l-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center;margin-top:28px}
-.l-kicker{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-size:12px}
-.l-hero h1{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:clamp(28px,4.4vw,56px);line-height:1.02;margin-top:12px;color:var(--text)}
+.l-hero h1{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:clamp(28px,4.4vw,56px);line-height:1.02;margin-top:0;color:var(--text)}
 .l-sub{margin-top:14px;color:#C9CFD8;font-size:16px;line-height:1.45;font-weight:500;max-width:38em}
 .l-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .l-btn{height:48px;padding:0 20px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;border:0}
@@ -1033,6 +1032,7 @@ body.landing-on #menu{display:none!important}
 body.vp-tv .l-wrap{width:min(1480px,100%);padding:36px 48px 48px}
 body.vp-tv .l-brand img{height:62px}
 body.vp-tv .l-wm{font-size:34px}
+body.vp-tv .l-hero{align-items:start}
 body.vp-tv .l-hero h1{font-size:64px}
 body.vp-tv .l-sub{font-size:22px}
 body.vp-tv .l-btn{height:58px;font-size:18px;padding:0 26px}
@@ -1059,8 +1059,8 @@ body.vp-tv .l-card p{font-size:16px}
   .l-brand img{height:28px}
   .l-wm{font-size:16px}
   .l-open{height:32px;font-size:12px}
-  .l-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;margin-top:10px;align-items:center}
-  .l-hero h1{font-size:22px;margin-top:6px}
+  .l-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;margin-top:10px;align-items:start}
+  .l-hero h1{font-size:22px;margin-top:0}
   .l-sub{font-size:12.5px;margin-top:8px}
   .l-cta{margin-top:10px}
   .l-btn{height:36px;font-size:13px;padding:0 14px}
@@ -1090,7 +1090,6 @@ body.vp-tv .l-card p{font-size:16px}
     </header>
     <section class="l-hero">
       <div>
-        <div class="l-kicker">Guided mobility</div>
         <h1>Guided mobility for people who actually train.</h1>
         <p class="l-sub">27 voice-guided sessions across Lifting, BJJ, Golf, HYROX, and Daily recovery — Full or Short. No account necessary.</p>
         <div class="l-cta">
