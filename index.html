@@ -707,6 +707,13 @@ body.menu-on #stage{visibility:hidden;pointer-events:none}
 .m-kids.on{color:var(--text);border-color:var(--acc)}
 .m-kids.on .sw{background:rgba(200,255,46,.25)}
 .m-kids.on .sw::after{left:12px;background:var(--acc)}
+.m-kids.soon,.m-kids[aria-disabled="true"]{opacity:.48;cursor:default;pointer-events:none}
+.m-kids .soon{display:none;font-family:'Manrope',sans-serif;font-weight:700;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#9AA3B2;background:#1C2027;border:1px solid #2E343D;border-radius:999px;padding:2px 6px;white-space:nowrap;line-height:1.2}
+.m-kids.soon .soon{display:inline-flex;align-items:center}
+.m-kids.soon .sw{display:none}
+body.vp-desk .m-kids .soon,body.vp-tv .m-kids .soon{font-size:10px;padding:3px 8px}
+body.vp-tv .m-kids .soon{font-size:12px;padding:4px 10px}
+#bKids.soon,#bKids[aria-disabled="true"]{opacity:.48;cursor:default;pointer-events:none}
 .m-tabs{display:flex;gap:6px;flex:none}
 .m-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;background:transparent}
 .m-tab small{font-family:'Manrope',sans-serif;font-weight:700;letter-spacing:0;opacity:.7}
@@ -735,19 +742,21 @@ body.has-gamepad .m-hint{display:inline-flex}
 
 /* mobile */
 body.vp-mobile #menu{padding:14px 12px 0}
-body.vp-mobile .m-top{height:44px;gap:8px}
-body.vp-mobile .m-brand{gap:8px;min-width:0;flex:1}
-body.vp-mobile .m-brand img{height:32px}
-body.vp-mobile .m-wm{font-size:16px;letter-spacing:.14em}
-body.vp-mobile .m-right{gap:6px;flex:none}
-body.vp-mobile .m-about{height:28px;padding:0 8px;font-size:10px;letter-spacing:.06em}
+body.vp-mobile .m-top{height:44px;gap:5px}
+body.vp-mobile .m-brand{gap:6px;min-width:0;flex:none}
+body.vp-mobile .m-brand img{height:28px}
+body.vp-mobile .m-wm{font-size:15px;letter-spacing:.1em;flex:none}
+body.vp-mobile .m-right{gap:4px;flex:none;min-width:0}
+body.vp-mobile .m-kids{padding:0 5px;gap:4px;font-size:11px}
+body.vp-mobile .m-kids .soon{font-size:8px;padding:1px 5px;letter-spacing:.04em}
+body.vp-mobile .m-about{height:28px;padding:0 7px;font-size:10px;letter-spacing:.06em}
 body.vp-mobile .m-streak,body.vp-mobile .m-kids{height:28px}
 @media (max-width:370px){
   body.vp-mobile .m-wm{font-size:13.5px;letter-spacing:.08em}
   body.vp-mobile .m-brand img{height:26px}
   body.vp-mobile .m-about{padding:0 6px;font-size:9.5px}
   body.vp-mobile .m-streak{padding:0 7px}
-  body.vp-mobile .m-kids{padding:0 4px 0 8px;font-size:11px}
+  body.vp-mobile .m-kids{padding:0 5px;font-size:10.5px}
 }
 body.vp-mobile .m-tabs{margin-top:16px;padding:4px;gap:4px;border-radius:14px;background:#0F1115;border:1px solid #232833;flex-wrap:wrap}
 body.vp-mobile .m-tab{flex:1 1 calc(25% - 4px);min-width:0;height:34px;padding:0 4px;border-radius:10px;font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
@@ -1866,13 +1875,16 @@ const QUOTES = [
   const SHOT = Q.get('shot');
   const PREP = 10, KIDS_HOLD = 50, BREATH = [8, 4, 10], CYCLE = 22;
   const STORE = 'dailyrom.v1';
+  const KIDS_ENABLED = false;
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   // ---------- storage ----------
   function load() { try { return Object.assign({ days: [], full: true, kids: false, voice: true, size: 1, music: 'med' }, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) { return { days: [], full: true, kids: false, voice: true, music: 'med' }; } }
-  function save() { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) { } }
+  function save() { if (!KIDS_ENABLED) st.kids = false; try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) { } }
   const st = load();
+  function lockKidsOff() { if (!KIDS_ENABLED) st.kids = false; }
+  if (!KIDS_ENABLED) { const hadKids = !!st.kids; st.kids = false; if (hadKids) save(); }
   const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   function today() { const d = Q.get('date') ? new Date(Q.get('date') + 'T20:00:00') : new Date(); return d; }
   function streak() {
@@ -2330,7 +2342,7 @@ const QUOTES = [
     syncViewport();
     document.body.classList.toggle('menu-rot', menuRot);
     $('mStreak').textContent = streak();
-    $('mKids').classList.toggle('on', !!st.kids);
+    applyKidsGate();
     renderTabs();
     if (menuRot) { renderRotation(); return; }
     if (!ROUTINES[menuKey]) menuKey = CATALOG[0];
@@ -2351,6 +2363,7 @@ const QUOTES = [
   function stepDay(n, keepFocus) { selOff = normOff(selOff + n); if (menuRot) menuKey = selKey(); renderHome(); if (!keepFocus && !SHOT && $('mStartR')) $('mStartR').focus(); }
   function goToday() { if (!selOff) return; selOff = 0; if (menuRot) menuKey = selKey(); renderHome(); if (!SHOT && $('mStartR')) $('mStartR').focus(); }
   function renderHome() {
+    lockKidsOff();
     const d = today(), x = offDate(selOff), key = selKey(), r = ROUTINES[key], q = quoteFor(x);
     const hDate = $('hDate'); if (hDate) hDate.textContent = `${DAYS[d.getDay()]} · ${MON[d.getMonth()]} ${d.getDate()}`;
     if ($('hKick')) $('hKick').innerHTML = `${dayLbl(x)} · ${MON[x.getMonth()]} ${x.getDate()}${r.warrior ? ' · <b>Warrior</b>' : ''}`;
@@ -2406,6 +2419,8 @@ const QUOTES = [
   let timer = null, last = 0;
   function startSession(key, full, kids) {
     unlockAudio();
+    kids = KIDS_ENABLED && !!kids;
+    lockKidsOff();
     Object.assign(P, { steps: buildSteps(key, full, kids), i: 0, phase: 'prep', left: PREP, paused: false, kids, key, full, spoke: {}, held: 0, started: Date.now() });
     $('player').classList.toggle('kids', kids); stage.classList.toggle('kidsui', kids);
     const r = ROUTINES[key]; $('pRoutine').textContent = r.name; $('pTags').innerHTML = r.tags.map(t => `<span class="chip">${t}</span>`).join('');
@@ -2643,9 +2658,48 @@ const QUOTES = [
   // ---------- wiring ----------
   if ($('bFull')) $('bFull').onclick = () => { st.full = true; st.kids = false; save(); renderHome(); };
   if ($('bShort')) $('bShort').onclick = () => { st.full = false; st.kids = false; save(); renderHome(); };
+  function applyKidsGate() {
+    lockKidsOff();
+    const soon = !KIDS_ENABLED;
+    const mk = $('mKids');
+    if (mk) {
+      mk.classList.toggle('soon', soon);
+      mk.classList.toggle('on', !soon && !!st.kids);
+      if (soon) {
+        mk.setAttribute('aria-disabled', 'true');
+        mk.setAttribute('aria-label', 'Kids, coming soon');
+        mk.setAttribute('tabindex', '-1');
+        mk.removeAttribute('data-f');
+        mk.innerHTML = 'Kids<span class="soon">Coming soon</span>';
+      } else {
+        mk.removeAttribute('aria-disabled');
+        mk.removeAttribute('aria-label');
+        mk.removeAttribute('tabindex');
+        mk.setAttribute('data-f', '');
+        if (!mk.querySelector('.sw')) mk.innerHTML = 'Kids<span class="sw"></span>';
+      }
+    }
+    const bk = $('bKids');
+    if (bk) {
+      bk.classList.toggle('soon', soon);
+      bk.classList.toggle('on', !soon && !!st.kids);
+      if (soon) {
+        bk.setAttribute('aria-disabled', 'true');
+        bk.setAttribute('tabindex', '-1');
+        bk.removeAttribute('data-f');
+        bk.innerHTML = 'Kids<small>Coming soon</small>';
+      } else {
+        bk.removeAttribute('aria-disabled');
+        bk.removeAttribute('tabindex');
+        bk.setAttribute('data-f', '');
+        bk.innerHTML = 'Kids<small>50 s · animals</small>';
+      }
+    }
+  }
+  applyKidsGate();
   if ($('bAdult')) $('bAdult').onclick = () => { st.kids = false; save(); renderHome(); };
-  if ($('bKids')) $('bKids').onclick = () => { st.kids = true; save(); renderHome(); };
-  if ($('mKids')) $('mKids').onclick = () => { st.kids = !st.kids; save(); renderHome(); };
+  if ($('bKids')) $('bKids').onclick = () => { if (!KIDS_ENABLED) return; st.kids = true; save(); renderHome(); };
+  if ($('mKids')) $('mKids').onclick = () => { if (!KIDS_ENABLED) return; st.kids = !st.kids; save(); renderHome(); };
   if ($('mAbout')) $('mAbout').onclick = () => showLanding(true);
   if ($('bVoice')) $('bVoice').onclick = () => { st.voice = !st.voice; save(); renderHome(); if (st.voice) { unlockAudio(); say('Voice on.'); } };
   if ($('bStart')) $('bStart').onclick = () => startSession(selKey(), st.full, st.kids);
@@ -2819,7 +2873,7 @@ const QUOTES = [
     if ($('lModal')) $('lModal').onclick = e => { if (e.target === $('lModal')) closeLandingModal(); };
   }
   bindLanding();
-  window.addEventListener('hashchange', () => { if (location.hash === '#about') showLanding(false); });
+  window.addEventListener('hashchange', () => { if (location.hash === '#about') showLanding(false); lockKidsOff(); });
 
   // ---------- boot ----------
   fit(); renderHome();
@@ -2828,13 +2882,14 @@ const QUOTES = [
     if (wantsLanding()) show('landing'); else show('home');
   }
   else {
-    if (Q.get('kids')) st.kids = true; if (Q.get('short')) st.full = false; st.voice = true; if (Q.get('off')) selOff = normOff(+Q.get('off'));
+    if (KIDS_ENABLED && Q.get('kids')) st.kids = true; if (Q.get('short')) st.full = false; st.voice = true; if (Q.get('off')) selOff = normOff(+Q.get('off'));
+    lockKidsOff();
     renderHome();
     if (SHOT === 'home') show('home');
     else if (SHOT === 'browse') { renderBrowse(); show('browse'); }
     else if (SHOT === 'poses') { renderSheet(); show('poses'); }
     else if (SHOT === 'player' || SHOT === 'finish') {
-      const key = Q.get('routine') || routineFor(today()), kids = !!Q.get('kids');
+      const key = Q.get('routine') || routineFor(today()), kids = KIDS_ENABLED && !!Q.get('kids');
       Object.assign(P, { steps: buildSteps(key, !Q.get('short'), kids), i: 0, phase: 'prep', left: PREP, paused: false, kids, key, full: !Q.get('short'), spoke: {}, held: 0, started: Date.now() });
       if (SHOT === 'finish') { P.started = Date.now() - totalSec(P.steps) * 1000; finish(true); }
       else {
