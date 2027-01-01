@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a problem with Tendro
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: false
+  - type: input
+    id: session-or-pose
+    attributes:
+      label: Which session or pose?
+    validations:
+      required: false
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - iPhone
+        - Android phone
+        - iPad/tablet
+        - Desktop/laptop
+        - TV
+        - Other
+    validations:
+      required: false
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: Screenshot — you can drag images into the first box.

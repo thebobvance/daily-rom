@@ -1064,6 +1064,7 @@ body.landing-on #menu{display:none!important}
 #lModal .box{width:min(520px,100%);padding:24px;border-radius:20px;background:var(--panel);border:1px solid #2A313C}
 #lModal h3{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:20px}
 #lModal p{margin-top:10px;color:#C9CFD8;font-size:15px;line-height:1.45}
+#lModal p a{color:#C9CFD8}
 #lModal .l-btn{margin-top:18px}
 body.vp-tv .l-wrap{width:min(1480px,100%);padding:36px 48px 48px}
 body.vp-tv .l-brand img{height:62px}
@@ -1163,7 +1164,7 @@ body.vp-tv .l-card p{font-size:16px}
       <span class="ready">tendro.app ready</span>
       <button type="button" id="lPrivacy" data-f>Privacy</button>
       <button type="button" id="lTerms" data-f>Disclaimer / Terms</button>
-      <a href="mailto:hello@tendro.app">hello@tendro.app</a>
+      <a href="https://github.com/thebobvance/daily-rom/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report a bug</a>
     </footer>
   </div>
   <div id="lModal" role="dialog" aria-modal="true">
@@ -2950,9 +2951,11 @@ const QUOTES = [
   function openLandingModal(kind) {
     const m = $('lModal'); if (!m) return;
     $('lModalT').textContent = kind === 'terms' ? 'Disclaimer / Terms' : 'Privacy';
-    $('lModalP').textContent = kind === 'terms'
+    const bugLink = '<a href="https://github.com/thebobvance/daily-rom/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report them here</a>';
+    $('lModalP').innerHTML = (kind === 'terms'
       ? 'General mobility and recovery guidance, not medical advice — consult a qualified clinician for injury or pain.'
-      : 'No accounts, no tracking cookies; your streak and preferences stay on your device.';
+      : 'No accounts, no tracking cookies; your streak and preferences stay on your device.')
+      + ' Questions or issues? ' + bugLink + '.';
     m.classList.add('on');
     $('lModalX').focus();
   }
