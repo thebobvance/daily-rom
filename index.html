@@ -721,6 +721,23 @@ body.vp-tv .m-kids .soon{font-size:12px;padding:4px 10px}
 .m-hero,.m-card,.m-dcard,.m-tcard{cursor:pointer;text-align:left;color:inherit}
 .m-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#0B0C0E;border:0;font-weight:700;cursor:pointer}
 .m-cta svg{width:14px;height:14px}
+.m-today-sess{display:none;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:12px 0 0;padding:10px 16px;border:0;border-radius:16px;background:var(--acc);color:#0B0C0E;cursor:pointer;text-align:left;flex:none}
+body.menu-daily .m-today-sess:not([hidden]){display:flex}
+.m-today-sess .copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.m-today-sess .ttl{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:16px;line-height:1.1;color:#0B0C0E}
+.m-today-sess .sub{font-family:'Manrope',sans-serif;font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;color:#0B0C0E;opacity:.76;margin:0;line-height:1.25}
+.m-today-sess .go{display:inline-flex;align-items:center;gap:6px;flex:none;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#0B0C0E}
+.m-today-sess .go svg{width:14px;height:14px;display:block}
+body.vp-desk .m-today-sess{margin:12px 0 0;padding:10px 18px;border-radius:16px}
+body.vp-desk .m-today-sess .ttl{font-size:17px}
+body.vp-desk .m-today-sess .sub{font-size:15px}
+body.vp-desk .m-today-sess .go{font-size:14px}
+body.vp-desk.menu-daily .m-today{display:none}
+body.vp-tv .m-today-sess{margin:12px 0 0;padding:12px 22px;border-radius:18px}
+body.vp-tv .m-today-sess .ttl{font-size:20px;letter-spacing:.14em}
+body.vp-tv .m-today-sess .sub{font-size:16px}
+body.vp-tv .m-today-sess .go{font-size:16px}
+body.vp-tv .m-today-sess .go svg{width:18px;height:18px}
 .m-len{display:flex;padding:3px;border-radius:10px;background:#0F1115;border:1px solid #232833}
 .m-len button{padding:6px 10px;border-radius:7px;font-size:12px;font-weight:700;color:#9AA3B2}
 .m-len button.on{background:#1F252E;color:var(--text)}
@@ -761,6 +778,10 @@ body.vp-mobile .m-streak,body.vp-mobile .m-kids{height:28px}
 body.vp-mobile .m-tabs{margin-top:16px;padding:4px;gap:4px;border-radius:14px;background:#0F1115;border:1px solid #232833;flex-wrap:wrap}
 body.vp-mobile .m-tab{flex:1 1 calc(25% - 4px);min-width:0;height:34px;padding:0 4px;border-radius:10px;font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
 body.vp-mobile .m-tab small{display:none}
+body.vp-mobile .m-today-sess{margin-top:10px;padding:9px 12px;border-radius:14px}
+body.vp-mobile .m-today-sess .ttl{font-size:14px}
+body.vp-mobile .m-today-sess .sub{font-size:13px}
+body.vp-mobile .m-today-sess .go{font-size:12px}
 body.vp-mobile .m-hero{position:relative;margin-top:14px;min-height:268px;height:auto;border-radius:20px;overflow:hidden;border:1px solid #2A313C;background:linear-gradient(160deg,#171B21 0%,#101317 60%,#0C0E11 100%);flex:none}
 body.vp-mobile .m-hero .art{position:absolute;right:-26px;top:28px;width:200px;height:180px}
 body.vp-mobile .m-hero .art img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 52% 52%,#000 40%,transparent 78%);mask-image:radial-gradient(ellipse 62% 62% at 52% 52%,#000 40%,transparent 78%)}
@@ -971,9 +992,14 @@ body.vp-desk .m-dmain,body.vp-desk .m-grid,body.vp-tv .m-tvhero,body.vp-tv .m-ro
   body.vp-mobile .m-tabs{margin-top:8px;flex-wrap:nowrap;overflow:hidden}
   body.vp-mobile .m-tab{flex:1 1 0;height:30px;font-size:9.5px;letter-spacing:.04em;padding:0 2px}
   body.vp-mobile #menu .m-mobile{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto minmax(0,1fr);gap:8px 10px;padding-top:8px;min-height:0}
+  body.vp-mobile.menu-daily #menu .m-mobile{grid-template-rows:auto auto minmax(0,1fr)}
+  body.vp-mobile #menu .m-today-sess{grid-column:1 / -1;grid-row:1;margin-top:0;padding:7px 12px}
   body.vp-mobile #menu .m-hero{grid-column:1;grid-row:1 / span 2}
+  body.vp-mobile.menu-daily #menu .m-hero{grid-row:2 / span 2}
   body.vp-mobile #menu .m-sec{grid-column:2;grid-row:1;margin:0 2px 0}
+  body.vp-mobile.menu-daily #menu .m-sec{grid-row:2}
   body.vp-mobile #menu .m-scroll{grid-column:2;grid-row:2;min-height:0}
+  body.vp-mobile.menu-daily #menu .m-scroll{grid-row:3}
   body.vp-mobile .m-hero{margin-top:0;min-height:0;height:100%}
   body.vp-mobile .m-hero .in{min-height:0;height:100%;padding:12px}
   body.vp-mobile .m-hero h2{font-size:18px;max-width:100%}
@@ -1020,8 +1046,9 @@ body.landing-on #menu{display:none!important}
 .l-sec{margin-top:42px}
 .l-sec h2{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:18px}
 .l-sec .lead{margin-top:8px;color:#9AA3B2;font-size:14px;font-weight:500}
-.l-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.l-pillar{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border-radius:18px;background:var(--panel);border:1px solid #232833;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.l-pillars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
+.l-pillar{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border-radius:18px;background:var(--panel);border:1px solid #232833;color:inherit;text-align:left;cursor:pointer;min-width:0;grid-column:span 2}
+.l-pillar:nth-child(n+4){grid-column:span 3}
 .l-pillar b{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:16px}
 .l-pillar span{color:#9AA3B2;font-size:13px;font-weight:600}
 .l-pillar:hover,.l-pillar:focus{border-color:var(--acc)}
@@ -1052,6 +1079,8 @@ body.vp-tv .l-card p{font-size:16px}
   .l-hero{grid-template-columns:1fr;gap:18px;margin-top:18px}
   .l-art,.l-art img{min-height:200px}
   .l-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .l-pillar,.l-pillar:nth-child(n+4){grid-column:auto}
+  .l-pillar:last-child{grid-column:span 2}
   .l-built{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
@@ -1075,8 +1104,9 @@ body.vp-tv .l-card p{font-size:16px}
   .l-btn{height:36px;font-size:13px;padding:0 14px}
   .l-art,.l-art img{min-height:148px}
   .l-sec{margin-top:18px}
-  .l-pillars{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .l-pillar{padding:10px}
+  .l-pillars{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .l-pillar,.l-pillar:nth-child(n+4){grid-column:span 2;padding:10px}
+  .l-pillar:nth-child(n+4){grid-column:span 3}
   .l-built{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .l-card{padding:10px}
   .l-card p{font-size:12px}
@@ -1117,7 +1147,6 @@ body.vp-tv .l-card p{font-size:16px}
         <button type="button" class="l-pillar" data-f data-cat="golf"><b>Golf</b><span>3 routines</span></button>
         <button type="button" class="l-pillar" data-f data-cat="hyrox"><b>HYROX</b><span>3 routines</span></button>
         <button type="button" class="l-pillar" data-f data-cat="daily"><b>Daily</b><span>14 routines</span></button>
-        <button type="button" class="l-pillar" data-f data-cat="rotation"><b>Rotation</b><span>14-day Daily sequence</span></button>
       </div>
     </section>
     <section class="l-sec">
@@ -1157,6 +1186,10 @@ body.vp-tv .l-card p{font-size:16px}
   <nav class="m-tabs" id="mTabs"></nav>
 
   <div class="m-mobile">
+    <button type="button" class="m-today-sess" id="mTodaySessM" data-f hidden>
+      <span class="copy"><span class="ttl">Today's session</span><span class="sub" id="mTodaySessSubM">Day 1 of 14</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#0B0C0E"/></svg>Start</span>
+    </button>
     <div class="m-hero" id="mHeroM">
       <div class="art"><img id="mHeroImgM" alt=""></div>
       <div class="shade"></div>
@@ -1178,8 +1211,12 @@ body.vp-tv .l-card p{font-size:16px}
   <div class="m-desk">
     <div class="m-dhead">
       <div><h1>Routine library</h1><div class="sub">Sport-specific mobility built from the 19 Tendro poses</div></div>
-      <div class="m-today"><span class="dot"></span><span>Today · <b id="mTodayName">Neutral Ground</b> · Daily rotation</span><button type="button" class="go" id="mTodayGo" data-f>Start</button></div>
+      <div class="m-today"><span class="dot"></span><span>Today · <b id="mTodayName">Neutral Ground</b> · Daily</span><button type="button" class="go" id="mTodayGo" data-f>Start</button></div>
     </div>
+    <button type="button" class="m-today-sess" id="mTodaySessD" data-f hidden>
+      <span class="copy"><span class="ttl">Today's session</span><span class="sub" id="mTodaySessSubD">Day 1 of 14</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#0B0C0E"/></svg>Start</span>
+    </button>
     <div class="m-dmain">
       <div class="m-grid" id="mGridD"></div>
       <aside class="m-detail" id="mDetailD">
@@ -1197,6 +1234,10 @@ body.vp-tv .l-card p{font-size:16px}
   </div>
 
   <div class="m-tv">
+    <button type="button" class="m-today-sess" id="mTodaySessT" data-f hidden>
+      <span class="copy"><span class="ttl">Today's session</span><span class="sub" id="mTodaySessSubT">Day 1 of 14</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#0B0C0E"/></svg>Start</span>
+    </button>
     <div class="m-tvhero" id="mHeroT">
       <div class="in">
         <div class="m-kicker"><i></i><span id="mKickT">Lifting</span></div>
@@ -2141,7 +2182,8 @@ const QUOTES = [
       if (SHOT) return;
       if (id === 'landing') { const vis = $('lStart'); if (vis) vis.focus(); return; }
       if (id === 'home') {
-        const vis = document.body.classList.contains('vp-tv') ? $('mStartT') : document.body.classList.contains('vp-desk') ? $('mStartD') : $('mStartM');
+        const todayBtn = menuCat === 'daily' ? todaySessBtn() : null;
+        const vis = todayBtn && !todayBtn.hidden ? todayBtn : (document.body.classList.contains('vp-tv') ? $('mStartT') : document.body.classList.contains('vp-desk') ? $('mStartD') : $('mStartM'));
         if (vis) vis.focus();
         return;
       }
@@ -2179,14 +2221,62 @@ const QUOTES = [
     { id: 'bjj', label: 'BJJ' },
     { id: 'golf', label: 'Golf' },
     { id: 'hyrox', label: 'HYROX' },
-    { id: 'daily', label: 'Daily' },
-    { id: 'rotation', label: 'Rotation' }
+    { id: 'daily', label: 'Daily' }
   ];
   let menuCat = 'all', menuKey = 'squatLower', menuRot = false;
+  const LAST_CAT = 'tendro_last_cat';
   const catOf = key => (ROUTINES[key] && ROUTINES[key].category) || 'daily';
   const catLabel = c => c === 'lifting' ? 'Lifting' : c === 'bjj' ? 'BJJ' : c === 'golf' ? 'Golf' : c === 'hyrox' ? 'HYROX' : 'Daily';
-  const keysFor = cat => cat === 'all' || cat === 'rotation' ? CATALOG.slice() : CATALOG.filter(k => catOf(k) === cat);
-  const countOf = cat => cat === 'all' ? CATALOG.length : cat === 'rotation' ? 14 : keysFor(cat).length;
+  const keysFor = cat => cat === 'all' ? CATALOG.slice() : CATALOG.filter(k => catOf(k) === cat);
+  const countOf = cat => cat === 'all' ? CATALOG.length : keysFor(cat).length;
+  function normalizeCat(cat) {
+    if (cat == null || cat === '') return 'all';
+    cat = String(cat).toLowerCase().replace(/^#/, '');
+    if (cat === 'rotation') return 'daily';
+    return CATS.some(c => c.id === cat) ? cat : 'all';
+  }
+  function saveLastCat(cat) { try { localStorage.setItem(LAST_CAT, cat); } catch (e) { } }
+  function readSavedCat() {
+    try {
+      const keys = [LAST_CAT, 'lastCategory', 'last-category', 'tendro_cat', 'tendro_last_category'];
+      for (const k of keys) { const v = localStorage.getItem(k); if (v) return v; }
+      if (st && st.cat) return st.cat;
+      if (st && st.menuCat) return st.menuCat;
+    } catch (e) { }
+    return '';
+  }
+  function catFromLocation() {
+    const q = Q.get('cat') || Q.get('category') || Q.get('pillar');
+    if (q) return normalizeCat(q);
+    const h = (location.hash || '').replace(/^#/, '');
+    if (h && h !== 'about') {
+      const n = normalizeCat(h);
+      if (h === 'rotation' || CATS.some(c => c.id === h) || n !== 'all' || h === 'all') return n;
+    }
+    const saved = readSavedCat();
+    return saved ? normalizeCat(saved) : '';
+  }
+  function todaySession() {
+    const d = today(), idx = dayIndex(d), key = ROTATION[idx], r = ROUTINES[key];
+    return { key, name: r.name, day: idx + 1, sub: 'Day ' + (idx + 1) + ' of 14 · ' + r.name };
+  }
+  function startTodaySession(full) {
+    const key = routineFor(today());
+    menuKey = key;
+    startSession(key, full == null ? st.full : full, !!st.kids);
+  }
+  function todaySessBtn() {
+    return document.body.classList.contains('vp-tv') ? $('mTodaySessT') : document.body.classList.contains('vp-desk') ? $('mTodaySessD') : $('mTodaySessM');
+  }
+  function renderTodaySession() {
+    const on = menuCat === 'daily', info = todaySession();
+    [['M', 'mTodaySessM', 'mTodaySessSubM'], ['D', 'mTodaySessD', 'mTodaySessSubD'], ['T', 'mTodaySessT', 'mTodaySessSubT']].forEach(([, id, subId]) => {
+      const btn = $(id); if (!btn) return;
+      btn.hidden = !on;
+      if ($(subId)) $(subId).textContent = info.sub;
+      btn.onclick = () => startTodaySession(st.full);
+    });
+  }
   function poseSrc(p) {
     if (st.kids && typeof POSE_IMG !== 'undefined' && (POSE_IMG.kids || []).indexOf(p) >= 0) return './img/kids/' + p + '.webp';
     return './img/' + p + '.webp';
@@ -2198,6 +2288,11 @@ const QUOTES = [
   function holdLabel(h, full, side) { return holdTxt(holdOf(h, full, !!st.kids), side); }
   function setLen(full) { st.full = !!full; if (!st.kids) st.kids = false; save(); renderHome(); }
   function startMenu(full) {
+    const focused = document.activeElement;
+    if (menuCat === 'daily' && focused && focused.classList && focused.classList.contains('m-today-sess')) {
+      startTodaySession(full);
+      return;
+    }
     const key = menuRot ? selKey() : menuKey;
     startSession(key, full == null ? st.full : full, !!st.kids);
   }
@@ -2209,13 +2304,17 @@ const QUOTES = [
     if (start) startMenu(st.full);
   }
   function setCat(cat) {
-    menuCat = cat; menuRot = cat === 'rotation';
-    document.body.classList.toggle('menu-rot', menuRot);
-    if (!menuRot) {
-      const keys = keysFor(menuCat);
-      if (keys.indexOf(menuKey) < 0) menuKey = keys[0];
-    } else menuKey = selKey();
+    menuCat = normalizeCat(cat); menuRot = false;
+    document.body.classList.toggle('menu-rot', false);
+    document.body.classList.toggle('menu-daily', menuCat === 'daily');
+    const keys = keysFor(menuCat);
+    if (keys.indexOf(menuKey) < 0) menuKey = keys[0];
+    saveLastCat(menuCat);
     renderHome();
+    if (menuCat === 'daily' && !SHOT) {
+      const btn = todaySessBtn();
+      if (btn && !btn.hidden) setTimeout(() => { try { btn.focus(); } catch (e) { } }, 0);
+    }
   }
   function stepCat(n) {
     const ids = CATS.map(c => c.id), i = Math.max(0, ids.indexOf(menuCat));
@@ -2245,7 +2344,7 @@ const QUOTES = [
   }
   function tagsHtml(r) { return (r.tags || []).map(t => `<span>${t}</span>`).join(''); }
   function renderTabs() {
-    const html = CATS.map(c => `<button type="button" class="m-tab${menuCat === c.id ? ' on' : ''}" data-f data-cat="${c.id}">${c.label}${c.id === 'rotation' ? '' : ' <small>' + countOf(c.id) + '</small>'}</button>`).join('');
+    const html = CATS.map(c => `<button type="button" class="m-tab${menuCat === c.id ? ' on' : ''}" data-f data-cat="${c.id}">${c.label} <small>${countOf(c.id)}</small></button>`).join('');
     $('mTabs').innerHTML = html;
     $('mTabs').querySelectorAll('.m-tab').forEach(b => b.onclick = () => setCat(b.dataset.cat));
   }
@@ -2265,7 +2364,7 @@ const QUOTES = [
     $('mTagM').textContent = taglineOf(r);
     bindLen('mLenM');
     $('mStartM').onclick = () => startMenu(st.full);
-    const keys = keysFor(menuCat === 'rotation' ? 'all' : menuCat);
+    const keys = keysFor(menuCat);
     $('mSecM').textContent = (menuCat === 'all' ? 'All' : catLabel(menuCat)) + ' routines';
     $('mCountM').textContent = keys.length + ' sessions';
     $('mListM').innerHTML = keys.map(k => {
@@ -2278,7 +2377,7 @@ const QUOTES = [
     const todayKey = routineFor(today());
     $('mTodayName').textContent = ROUTINES[todayKey].name;
     $('mTodayGo').onclick = () => { menuKey = todayKey; startSession(todayKey, st.full, !!st.kids); };
-    const keys = keysFor(menuCat === 'rotation' ? 'all' : menuCat);
+    const keys = keysFor(menuCat);
     $('mGridD').innerHTML = keys.map(k => {
       const rr = ROUTINES[k];
       return `<button type="button" class="m-dcard${k === key ? ' sel' : ''}" data-f data-key="${k}"><div class="img"><img src="${poseSrc(coverPose(rr))}" alt=""><span class="badge">${k === key ? 'Selected' : catLabel(catOf(k))}</span></div><div class="body"><h3>${rr.name}</h3><div class="meta"><b>${durOf(k, true)} min</b><span>${durOf(k, false)} min short</span><span>${rr.poses.length} poses</span></div><div class="m-tags">${tagsHtml(rr)}</div><div class="m-strip">${poseStrip(rr, 5)}</div></div></button>`;
@@ -2310,7 +2409,7 @@ const QUOTES = [
     $('mStartT').onclick = () => startMenu(true);
     $('mShortT').onclick = () => startMenu(false);
     $('mShortTT').textContent = 'Short · ' + short + ' min';
-    const keys = keysFor(menuCat === 'rotation' ? 'all' : menuCat);
+    const keys = keysFor(menuCat);
     $('mRowT').textContent = (menuCat === 'all' ? 'All' : catLabel(menuCat)) + ' routines';
     $('mCountT').textContent = keys.length + ' sessions';
     $('mRowListT').innerHTML = keys.map(k => {
@@ -2344,6 +2443,8 @@ const QUOTES = [
     $('mStreak').textContent = streak();
     applyKidsGate();
     renderTabs();
+    document.body.classList.toggle('menu-daily', menuCat === 'daily');
+    renderTodaySession();
     if (menuRot) { renderRotation(); return; }
     if (!ROUTINES[menuKey]) menuKey = CATALOG[0];
     const r = ROUTINES[menuKey];
@@ -2411,7 +2512,7 @@ const QUOTES = [
       h += `<button data-f class="card${off === 0 ? ' today' : ''}${off === selOff && off !== 0 ? ' sel' : ''}${r.warrior ? ' warrior' : ''}${set.has(ymd(x)) ? ' done' : ''}" data-o="${off}"><div class="w">${dayLbl(x)}</div><div class="rel">${rel}</div><div class="n">${r.name}</div>
         <div class="m">${st.kids ? mins(totalSec(buildSteps(key, true, true))) + ' min · kids' : mins(totalSec(buildSteps(key, true, false))) + ' min · short ' + mins(totalSec(buildSteps(key, false, false)))}</div><div class="mini${st.kids ? ' k' : ''}">${miniImgs(r)}</div><div class="p">${r.poses.map(([p]) => st.kids ? POSE_INFO[p].kid : POSE_INFO[p].name).join(' · ')}</div></button>`; }
     $('bGrid').innerHTML = h;
-    $('bGrid').querySelectorAll('.card').forEach(c => c.onclick = () => { selOff = +c.dataset.o; menuRot = true; menuCat = 'rotation'; menuKey = selKey(); renderHome(); show('home'); });
+    $('bGrid').querySelectorAll('.card').forEach(c => c.onclick = () => { selOff = +c.dataset.o; menuRot = false; menuCat = 'daily'; menuKey = selKey(); saveLastCat('daily'); renderHome(); show('home'); });
   }
 
   // ---------- PLAYER ----------
@@ -2730,12 +2831,13 @@ const QUOTES = [
     if (cur === 'home' && (a === 'up' || a === 'down' || a === 'left' || a === 'right' || a === 'LB' || a === 'RB' || a === 'A' || a === 'Y' || a === 'B' || a === 'X')) {
       if (a === 'LB') return menuRot ? stepDay(-1) : stepCat(-1);
       if (a === 'RB') return menuRot ? stepDay(1) : stepCat(1);
+      if (menuCat === 'daily' && (a === 'left' || a === 'right' || a === 'up' || a === 'down')) return move(a);
       if (a === 'left') return menuRot ? stepDay(-1) : stepRoutine(-1);
       if (a === 'right') return menuRot ? stepDay(1) : stepRoutine(1);
       if (a === 'up' || a === 'down') return menuRot ? move(a) : stepRoutine(a === 'down' ? 1 : -1);
       if (a === 'A') return startMenu(true);
       if (a === 'Y') return startMenu(false);
-      if (a === 'B') { if (menuRot) { setCat('daily'); return; } if (menuCat !== 'all') { setCat('all'); return; } return; }
+      if (a === 'B') { if (menuCat !== 'all') { setCat('all'); return; } return; }
       if (a === 'X' && $('bVoice')) return $('bVoice').click();
     }
     if (a === 'up' || a === 'down') return move(a);
@@ -2839,6 +2941,9 @@ const QUOTES = [
   function wantsLanding() {
     if (SHOT) return false;
     if (Q.get('landing') === '1' || location.hash === '#about') return true;
+    if (Q.get('cat') || Q.get('category') || Q.get('pillar')) return false;
+    const h = (location.hash || '').replace(/^#/, '');
+    if (h && h !== 'about' && (h === 'rotation' || h === 'all' || CATS.some(c => c.id === h))) return false;
     return !enteredTendro();
   }
   function closeLandingModal() { const m = $('lModal'); if (m) m.classList.remove('on'); }
@@ -2873,11 +2978,23 @@ const QUOTES = [
     if ($('lModal')) $('lModal').onclick = e => { if (e.target === $('lModal')) closeLandingModal(); };
   }
   bindLanding();
-  window.addEventListener('hashchange', () => { if (location.hash === '#about') showLanding(false); lockKidsOff(); });
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#about') { showLanding(false); lockKidsOff(); return; }
+    const h = (location.hash || '').replace(/^#/, '');
+    if (h && (h === 'rotation' || h === 'all' || CATS.some(c => c.id === h))) {
+      markEntered(); setCat(h); show('home');
+    }
+    lockKidsOff();
+  });
 
   // ---------- boot ----------
   fit(); renderHome();
   if (!SHOT) {
+    const hashCat = (location.hash || '').replace(/^#/, '');
+    const deepCat = Q.get('cat') || Q.get('category') || Q.get('pillar') || (hashCat && hashCat !== 'about' && (hashCat === 'rotation' || hashCat === 'all' || CATS.some(c => c.id === hashCat)) ? hashCat : '');
+    const linkedCat = catFromLocation();
+    if (deepCat) markEntered();
+    if (!wantsLanding() && linkedCat) setCat(linkedCat);
     try { history.replaceState({ s: wantsLanding() ? 'landing' : 'home' }, ''); } catch (e) { }
     if (wantsLanding()) show('landing'); else show('home');
   }
