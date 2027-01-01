@@ -721,16 +721,23 @@ body.vp-tv .m-kids .soon{font-size:12px;padding:4px 10px}
 .m-hero,.m-card,.m-dcard,.m-tcard{cursor:pointer;text-align:left;color:inherit}
 .m-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#0B0C0E;border:0;font-weight:700;cursor:pointer}
 .m-cta svg{width:14px;height:14px}
-.m-today-sess{display:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;width:100%;margin:12px 0 0;padding:14px 18px;border:0;border-radius:16px;background:var(--acc);color:#0B0C0E;cursor:pointer;text-align:left;flex:none}
+.m-today-sess{display:none;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:12px 0 0;padding:10px 16px;border:0;border-radius:16px;background:var(--acc);color:#0B0C0E;cursor:pointer;text-align:left;flex:none}
 body.menu-daily .m-today-sess:not([hidden]){display:flex}
-.m-today-sess .ttl{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:16px;line-height:1.1}
-.m-today-sess .sub{font-family:'Manrope',sans-serif;font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;opacity:.82}
-body.vp-desk .m-today-sess{margin:16px 0 0;padding:16px 20px;border-radius:18px}
-body.vp-desk .m-today-sess .ttl{font-size:18px}
-body.vp-desk .m-today-sess .sub{font-size:14px}
-body.vp-tv .m-today-sess{margin:16px 0 0;padding:18px 24px;border-radius:20px}
-body.vp-tv .m-today-sess .ttl{font-size:22px;letter-spacing:.14em}
+.m-today-sess .copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.m-today-sess .ttl{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:16px;line-height:1.1;color:#0B0C0E}
+.m-today-sess .sub{font-family:'Manrope',sans-serif;font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;color:#0B0C0E;opacity:.76;margin:0;line-height:1.25}
+.m-today-sess .go{display:inline-flex;align-items:center;gap:6px;flex:none;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#0B0C0E}
+.m-today-sess .go svg{width:14px;height:14px;display:block}
+body.vp-desk .m-today-sess{margin:12px 0 0;padding:10px 18px;border-radius:16px}
+body.vp-desk .m-today-sess .ttl{font-size:17px}
+body.vp-desk .m-today-sess .sub{font-size:15px}
+body.vp-desk .m-today-sess .go{font-size:14px}
+body.vp-desk.menu-daily .m-today{display:none}
+body.vp-tv .m-today-sess{margin:12px 0 0;padding:12px 22px;border-radius:18px}
+body.vp-tv .m-today-sess .ttl{font-size:20px;letter-spacing:.14em}
 body.vp-tv .m-today-sess .sub{font-size:16px}
+body.vp-tv .m-today-sess .go{font-size:16px}
+body.vp-tv .m-today-sess .go svg{width:18px;height:18px}
 .m-len{display:flex;padding:3px;border-radius:10px;background:#0F1115;border:1px solid #232833}
 .m-len button{padding:6px 10px;border-radius:7px;font-size:12px;font-weight:700;color:#9AA3B2}
 .m-len button.on{background:#1F252E;color:var(--text)}
@@ -771,9 +778,10 @@ body.vp-mobile .m-streak,body.vp-mobile .m-kids{height:28px}
 body.vp-mobile .m-tabs{margin-top:16px;padding:4px;gap:4px;border-radius:14px;background:#0F1115;border:1px solid #232833;flex-wrap:wrap}
 body.vp-mobile .m-tab{flex:1 1 calc(25% - 4px);min-width:0;height:34px;padding:0 4px;border-radius:10px;font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
 body.vp-mobile .m-tab small{display:none}
-body.vp-mobile .m-today-sess{margin-top:12px;padding:12px 14px;border-radius:14px}
+body.vp-mobile .m-today-sess{margin-top:10px;padding:9px 12px;border-radius:14px}
 body.vp-mobile .m-today-sess .ttl{font-size:14px}
-body.vp-mobile .m-today-sess .sub{font-size:12px}
+body.vp-mobile .m-today-sess .sub{font-size:13px}
+body.vp-mobile .m-today-sess .go{font-size:12px}
 body.vp-mobile .m-hero{position:relative;margin-top:14px;min-height:268px;height:auto;border-radius:20px;overflow:hidden;border:1px solid #2A313C;background:linear-gradient(160deg,#171B21 0%,#101317 60%,#0C0E11 100%);flex:none}
 body.vp-mobile .m-hero .art{position:absolute;right:-26px;top:28px;width:200px;height:180px}
 body.vp-mobile .m-hero .art img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 52% 52%,#000 40%,transparent 78%);mask-image:radial-gradient(ellipse 62% 62% at 52% 52%,#000 40%,transparent 78%)}
@@ -985,7 +993,7 @@ body.vp-desk .m-dmain,body.vp-desk .m-grid,body.vp-tv .m-tvhero,body.vp-tv .m-ro
   body.vp-mobile .m-tab{flex:1 1 0;height:30px;font-size:9.5px;letter-spacing:.04em;padding:0 2px}
   body.vp-mobile #menu .m-mobile{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto minmax(0,1fr);gap:8px 10px;padding-top:8px;min-height:0}
   body.vp-mobile.menu-daily #menu .m-mobile{grid-template-rows:auto auto minmax(0,1fr)}
-  body.vp-mobile #menu .m-today-sess{grid-column:1 / -1;grid-row:1;margin-top:0;padding:8px 12px}
+  body.vp-mobile #menu .m-today-sess{grid-column:1 / -1;grid-row:1;margin-top:0;padding:7px 12px}
   body.vp-mobile #menu .m-hero{grid-column:1;grid-row:1 / span 2}
   body.vp-mobile.menu-daily #menu .m-hero{grid-row:2 / span 2}
   body.vp-mobile #menu .m-sec{grid-column:2;grid-row:1;margin:0 2px 0}
@@ -1179,8 +1187,8 @@ body.vp-tv .l-card p{font-size:16px}
 
   <div class="m-mobile">
     <button type="button" class="m-today-sess" id="mTodaySessM" data-f hidden>
-      <span class="ttl">Today's session</span>
-      <span class="sub" id="mTodaySessSubM">Day 1 of 14</span>
+      <span class="copy"><span class="ttl">Today's session</span><span class="sub" id="mTodaySessSubM">Day 1 of 14</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#0B0C0E"/></svg>Start</span>
     </button>
     <div class="m-hero" id="mHeroM">
       <div class="art"><img id="mHeroImgM" alt=""></div>
@@ -1206,8 +1214,8 @@ body.vp-tv .l-card p{font-size:16px}
       <div class="m-today"><span class="dot"></span><span>Today · <b id="mTodayName">Neutral Ground</b> · Daily</span><button type="button" class="go" id="mTodayGo" data-f>Start</button></div>
     </div>
     <button type="button" class="m-today-sess" id="mTodaySessD" data-f hidden>
-      <span class="ttl">Today's session</span>
-      <span class="sub" id="mTodaySessSubD">Day 1 of 14</span>
+      <span class="copy"><span class="ttl">Today's session</span><span class="sub" id="mTodaySessSubD">Day 1 of 14</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#0B0C0E"/></svg>Start</span>
     </button>
     <div class="m-dmain">
       <div class="m-grid" id="mGridD"></div>
@@ -1227,8 +1235,8 @@ body.vp-tv .l-card p{font-size:16px}
 
   <div class="m-tv">
     <button type="button" class="m-today-sess" id="mTodaySessT" data-f hidden>
-      <span class="ttl">Today's session</span>
-      <span class="sub" id="mTodaySessSubT">Day 1 of 14</span>
+      <span class="copy"><span class="ttl">Today's session</span><span class="sub" id="mTodaySessSubT">Day 1 of 14</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#0B0C0E"/></svg>Start</span>
     </button>
     <div class="m-tvhero" id="mHeroT">
       <div class="in">
